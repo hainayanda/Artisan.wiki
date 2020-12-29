@@ -1,12 +1,12 @@
 # Welcome to the Artisan wiki!
 
 This wiki is divided into 5 part:
-* **Introduction**
-* **Artisan Plan**
-* **Artisan Bonding**
-* **Artisan Mediator AKA ViewModel**
-* **Tutorial**
-* **Class Reference**
+* **[Introduction](https://github.com/nayanda1/Artisan/wiki#introduction)**
+* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan)**
+* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding)**
+* **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel)**
+* **[Tutorial](https://github.com/nayanda1/Artisan/wiki#tutorial)**
+* **[Class Reference](https://github.com/nayanda1/Artisan/wiki#class-reference)**
 
 ## Introduction
 Artisan is created as a complement of UIKit so it could be used with more modern approach. 
