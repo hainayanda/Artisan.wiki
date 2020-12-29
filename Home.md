@@ -104,7 +104,7 @@ class MyViewController: UIViewController {
     func bindSearchPhrase() {
         $searchPhrase.bonding(with: searchBar, \.text)
             .observe(observer: self)
-            .didSet(thenCall: EventSearchScreenVM.search(for:))
+            .didSet(thenCall: MyViewController.search(for:))
     }
     
     func searchPhraseDidChange(_ changes: Changes<String?>) {
