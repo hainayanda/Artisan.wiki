@@ -127,7 +127,7 @@ class MyViewController: UIViewController {
 }
 ```
 
-you could read more about Artisan Bonding mechanism here
+you could read more about Artisan Bonding mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
 
 ## Artisan Fragment
 Artisan Fragment is the base of Component Based View in Artisan. The fragment is actually just `UIView`, `UITableViewCell` and `UICollectionViewCell` but with planned subviews. There are basically three type of Fragment that you could use:
