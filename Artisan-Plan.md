@@ -154,7 +154,7 @@ and `other_anchor` common types are:
 
 the `AnonymousRelation` is enumeration which contains:
 * **parent** which are where the same anchor of parent `UIView`
-* **safeArea**` which are where the same anchor of parent safe area `UIView`
+* **safeArea** which are where the same anchor of parent safe area `UIView`
 * **myself** which are where the same anchor of current `UIView`
 * **mySafeArea** which are where the same anchor of current safe area `UIView`
 * **previous** which are where the same anchor of previous planned `UIView`
@@ -238,17 +238,17 @@ Array of `LayoutEdge` have static var extensions which are:
 * **fullRight** which is `[.right, .top, .bottom]`
 * **fullBottom** which is `[.bottom, .left, .right]`
 * **fullTop** which is `[.top, .left, .right]`
-* **edge**` which is `[.top, .bottom, .left, .right]`
+* **edge** which is `[.top, .bottom, .left, .right]`
 
 `RelatedPosition` is enumeration which are:
 * **topOf(UIView)** which will mark bottom to be at top of other `UIView`
 * **bottomOf(UIView)** which will mark top to be at bottom of other `UIView`
 * **leftOf(UIView)** which will mark right to be at left of other `UIView`
 * **rightOf(UIView)** which will mark left to be at right of other `UIView`
-* **topOfAndParallelWith(UIView)** which same as topOf, but with same left and right as other `UIView`
-* **bottomOfAndParallelWith(UIView)** which same as bottomOf, but with same left and right as other `UIView`
-* **leftOfAndParallelWith(UIView)** which same as leftOf, but with same top and bottom as other `UIView`
-* **rightOfAndParallelWith(UIView)** which same as rightOf, but with same top and bottom as other `UIView`
+* **topOfAndParallelWith(UIView)** which same as `topOf`, but with same left and right as other `UIView`
+* **bottomOfAndParallelWith(UIView)** which same as `bottomOf`, but with same left and right as other `UIView`
+* **leftOfAndParallelWith(UIView)** which same as `leftOf`, but with same top and bottom as other `UIView`
+* **rightOfAndParallelWith(UIView)** which same as `rightOf`, but with same top and bottom as other `UIView`
 
 `MiddlePosition` is enumeration with `LayoutRelation<InsetsConvertible>` parameter:
 * **horizontally(LayoutRelation<InsetsConvertible>)**
