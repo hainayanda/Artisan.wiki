@@ -59,7 +59,7 @@ planContent { plan in
 }
 ```
 
-you could read more about Artisan Plan mechanism here
+you could read more about Artisan Plan mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
 
 ## Artisan Bonding
 Artisan Bonding is UI data binding mechanism that Artisan have. Lets say you have `UISearchBar` and want to bind the search phrase into `String` variable named `searchPhrase`:
