@@ -64,7 +64,9 @@ the Trigger enumeration are contains:
 * **bond** if the trigger is coming when bonding
 * **invoked** if the trigger is coming from manual invoke
 
-The `didGet` and `willGet` will emit the value of the state. Otherwise the observer is weak referenced and will be unboxed before calling the closure. If the observer is already cleaned by `ARC`, then it will not call the closure.
+The `didGet` and `willGet` will emit the value of the state. 
+
+The observer is weak referenced and will be unboxed before calling the closure. If the observer is already cleaned by `ARC`, then it will not call any observing closure.
 
 If you prefer to use method of observer instead of closure, you could just do something like this:
 ```swift
