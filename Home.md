@@ -182,7 +182,7 @@ class MyFragment: UIView, Fragment {
 ```
 
 `TableFragmentCell` is `Fragment` that extend `UITableViewCell` and `CollectionFragmentCell` is `Fragment` that extend `UICollectionViewCell`.
-you could read more about Artisan Fragment here
+you could read more about Artisan Fragment [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
 
 ## Artisan Mediator AKA ViewModel
 Artisan Mediator is the base for View Model in MVVM Architecture that Artisan have. There are basically three type of abstract Mediator that you could use:
