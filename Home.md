@@ -210,7 +210,7 @@ class MyFragmentVM: ViewMediator<MyFragment> {
 `ViewMediator` generic `View` could be matched with any `NSObject`, but it's better to matched it with any type of `UIViewController` or `UIView` which extends `Fragment`.
 `CollectionViewCellMediator` generic `Cell` could be matched with any `UICollectionViewCell`, but it's better to matched it with `CollectionFragmentCell` which will give you more feature instead of using basic `UICollectionViewCell`.
 `TableViewCellMediator` generic `Cell` could be matched with any `UITableViewCell`, but it's better to matched it with `TableFragmentCell` which will give you more feature instead of using basic `UITableViewCell`.
-you could read more about Artisan Mediator here
+you could read more about Artisan Mediator [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
 
 ***
 
