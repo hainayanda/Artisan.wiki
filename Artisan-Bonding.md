@@ -1,22 +1,28 @@
 # Artisan Bonding
 Artisan Bonding is UI data binding mechanism that Artisan have. It could be just for the sake of Observing changes in Value too.
 
-This page divided by 3 section:
+This page divided by 3 section which some have subsections:
 
 * **[Observable State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#observable-state)**
+> **[Basic Observing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-observing)**
+> **[Delaying Observer Set Call](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#delaying-observer-set-call)**
+> **[Removing Observer](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#removing-observer)**
+> **[Manual Invoke](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#manual-invoke)**
 * **[View State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#view-state)**
 * **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planning)**
 
 ***
 
 ## Observable State
+
+### Basic Observing
 Any variable that marked using `@ObservableState` attributes could be observed. There are 4 types of event which can be observed:
 * `willSet` which will be triggered when state will be set
 * `didSet` which will be triggered after state is set
 * `willGet` which will be triggered when state will be accessed
 * `didGet` which will be triggered after state is accessed
 
-To observe those event, you just need to class `observe`:
+To observe those event, you just need to call `observe` from `@ObservableState` `projectedValue`:
 ```swift
 class MyClass {
     @ObservableState var some: String
@@ -54,9 +60,8 @@ the Trigger enumeration are contains:
 * **state** if the trigger is coming from the state
 * **bond** if the trigger is coming when bonding
 * **invoked** if the trigger is coming from manual invoke
-***
 
-The `didGet` and `willGet` will emit the value of the state. Otherwise the observer is referenced weakly and will be unboxed before call the closure. If the observer is already cleaned by `ARC`, then it will not run.
+The `didGet` and `willGet` will emit the value of the state. Otherwise the observer is weak referenced and will be unboxed before calling the closure. If the observer is already cleaned by `ARC`, then it will not call the closure.
 
 If you prefer to use method of observer instead of closure, you could just do something like this:
 ```swift
@@ -88,6 +93,60 @@ class MyClass {
     }
 }
 ```
+`ObservableState` could observed by many observer. It could not create a retain cycle since all the observer are weak referenced.
+The observe method actually have 3 parameters which 2 of them are optional:
+
+* `func observe<Observer: AnyObject>(observer: Observer, on dispatcher: DispatchQueue, syncIfPossible: Bool) -> PropertyObservers<Observer, Wrapped>`
+
+`dispatcher` is the `DispatchQueue` where the observing closure will be run, if this is empty, it will use the same OperationQueue where the observing use.
+default value of `syncIfPossible` is true. if this is true, then it will check the current dispatcher when event is triggered, if the current dispatcher is the same as observing dispatcher, it will run right away synchronously. If the value is false, it will dispatch the observing closure asynchronously into the dispatcher. Example:
+
+```swift
+class MyClass {
+    @ObservableState var some: String
+
+    func observeSome() {
+        $some.observe(observer: self, on: .main, syncIfPossible: false)
+            .didSet(then: { observer, changes in
+                // do something with changes
+            })
+    }
+}
+```
+The didSet closure at the example above will always be run at main `DispatchQueue` asynchronously.
+
+### Delaying Observer Set Call
+
+Sometimes you just want to delay some observing because if the value is coming too fast, it could be bottleneck some of your business logic like when you call API or some. You could always delaying multiple didSet by time interval:
+
+```swift
+class MyClass {
+    @ObservableState var some: String
+
+    func observeSome() {
+        $some.observe(observer: self)
+            .delayMultipleSetTrigger(by: 1)
+            .didSet(then: { observer, changes in
+                // do something with changes
+            })
+    }
+}
+```
+
+At the example, if there is multiple set occurs under 1 second, it will only call didSet closure twice, at first trigger with first changes and then one second after with latest changes.
+
+### Removing Observer
+
+To remove observer, all you need to do is just call one of this method:
+* `func remove<Observer>(observer: Observer)` which will remove all closure associated with observer
+* `func removeAllObservers()` which will remove all observers
+
+### Manual Invoke
+
+You could invoke didSet manually so it will call all observers closure by call:
+* `invokeWithCurrentValue()`
+
+***
 
 ## View State
 
