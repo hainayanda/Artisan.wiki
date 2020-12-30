@@ -2,11 +2,11 @@
 
 This wiki is divided into 5 part:
 * **[Introduction](https://github.com/nayanda1/Artisan/wiki#introduction)**
-* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan)**
-* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding)**
-* **[Artisan Fragment](https://github.com/nayanda1/Artisan/wiki#artisan-fragment)**
-* **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel)**
-* **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features)**
+* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+* **[Artisan Fragment](https://github.com/nayanda1/Artisan/wiki#artisan-fragment)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
+* **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
+* **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 * **[Tutorial](https://github.com/nayanda1/Artisan/wiki#tutorial)**
 * **[Reference](https://github.com/nayanda1/Artisan/wiki#reference)**
 
