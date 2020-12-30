@@ -1,6 +1,6 @@
 # Artisan Plan
 
-Artisan Plan is Artisan way to plan NSLayoutConstraints and UIView hierarchy. The syntax is designed so it could be read just like english language.
+Artisan Plan is Artisan way to plan `NSLayoutConstraints` and `UIView` hierarchy. The syntax is designed so it could be read just like english language.
 
 This page divided by 4 section which every section have some subsection:
 * **[Basic](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#basic)**
@@ -22,7 +22,7 @@ there are two method to start planning which can be called from both any `UIView
 * `func plan(withDelegate delegate: PlanDelegate? = nil, _ options: PlanningOption = .append, _ layouter: (LayoutPlaner<Self>) -> Void)`
 * `func planContent(withDelegate delegate: PlanDelegate? = nil, _ options: PlanningOption = .append, _ layouter: (LayoutPlan<Self>) -> Void)`
 
-as you can see in the name, `plan` is used to create plan for the UIView or view in UIViewController dimension and position that called those method:
+as you can see in the name, `plan` is used to create plan for the `UIView` or view in `UIViewController` dimension and position that called those method:
 
 ```swift
 someView.plan { somePlan in
@@ -34,7 +34,7 @@ someView.plan { somePlan in
 }
 ```
 
-on the other hand, planContent could be used if you want to bypass those plan and just want to create plan for those content instead:
+on the other hand, `planContent` could be used if you want to bypass those plan and just want to create plan for those content instead:
 
 ```swift
 someView.planContent { someContentPlan in
@@ -44,7 +44,7 @@ someView.planContent { someContentPlan in
 ```
 
 ### PlanDelegate
-You could pass PlanDelegate to delegate some problem which could be occurs when you are planning. The delegate is declared like this: 
+You could pass `PlanDelegate` to delegate some problem which could be occurs when you are planning. The delegate is declared like this: 
 
 ```swift
 public protocol PlanDelegate: class {
@@ -60,10 +60,10 @@ public protocol PlanDelegate: class {
 
 ### PlanningOption
 PlanningOption is enumeration which will determined how the plan will be implemented:
-* **append** will be ignore current active NSLayoutConstraints and append any NSLayoutConstraints planned.
-* **renew** will be update same current active NSLayoutConstraints which created by Artisan if found and append the new one.
-* **startFresh** will be remove all current active NSLayoutConstraints which created by Artisan and append any NSLayoutConstraints planned.
-* **startClean** will be remove all current active NSLayoutConstraints and append any NSLayoutConstraints planned.
+* **append** will be ignore current active `NSLayoutConstraints` and append any `NSLayoutConstraints` planned.
+* **renew** will be update same current active `NSLayoutConstraints` which created by Artisan if found and append the new one.
+* **startFresh** will be remove all current active `NSLayoutConstraints` which created by Artisan and append any NSLayoutConstraints planned.
+* **startClean** will be remove all current active `NSLayoutConstraints` and append any `NSLayoutConstraints` planned.
 
 if we sort all the option from the fastest to the slowest it could be like this:
 * append
@@ -86,7 +86,7 @@ parentView.planContent { parentPlan in
     parentPlan.fit(otherView)
 }
 ```
-At the above code, it using `planContent` method which will bypass parentView plan into its content plan. It actually will do the following instruction sequentially:
+At the above code, it using `planContent` method which will bypass `parentView` plan into its content plan. It actually will do the following instruction sequentially:
 1. `parentView` insert `someView`
 2. `someView` insert `someChildView`
 3. `parentView` insert `otherView`
@@ -129,40 +129,40 @@ the anatomy of position plan is:
 
 > _func **anchor_name**(__ _relation: **LayoutRelation<CGFloat>**, to anchor: **other_anchor**, priority: UILayoutPriority? = nil) -> Planner_
 
-which _anchor_name_ could be:
-* top
-* bottom
-* left
-* right
-* centerX
-* centerY
+which `anchor_name` could be:
+* **top**
+* **bottom**
+* **left**
+* **right**
+* **centerX**
+* **centerY**
 
 and `LayoutRelation` is enumeration with generic param which in this case is `CGFloat`:
-* `moreThanTo(CGFloat)`
-* `lessThanTo(CGFloat)`
-* `equalTo(CGFloat)`
-* `moreThan`
-* `lessThan`
-* `equal`
+* **moreThanTo(CGFloat)**
+* **lessThanTo(CGFloat)**
+* **equalTo(CGFloat)**
+* **moreThan**
+* **lessThan**
+* **equal**
 
 all the parameter is `CGFloat` that will be translated as space towards the anchor, as when the anchor is `left`, then the param will be translated as space to the left, and if the anchor is `right`, then the param will be translated as space to the right.
 
-and _other_anchor_ common types are:
+and `other_anchor` common types are:
 * `NSLayoutYAxisAnchor`
 * `NSLayoutXAxisAnchor`
 * `AnonymousRelation`
 
-the AnonymousRelation are:
-* `parent` which are where the same anchor of parent `UIView`
-* `safeArea` which are where the same anchor of parent safe area `UIView`
-* `myself` which are where the same anchor of current `UIView`
-* `mySafeArea` which are where the same anchor of current safe area `UIView`
-* `previous` which are where the same anchor of previous planned `UIView`
-* `previousSafeArea` which are where the same anchor of previous planned `UIView`
+the `AnonymousRelation` is enumeration which contains:
+* **parent** which are where the same anchor of parent `UIView`
+* **safeArea**` which are where the same anchor of parent safe area `UIView`
+* **myself** which are where the same anchor of current `UIView`
+* **mySafeArea** which are where the same anchor of current safe area `UIView`
+* **previous** which are where the same anchor of previous planned `UIView`
+* **previousSafeArea** which are where the same anchor of previous planned `UIView`
 
-You could also passing UILayoutPriority if you need. If you ignore it, it will be lesser than previous priority started by mandatory.
+You could also passing `UILayoutPriority` if you need. If you ignore it, it will be lesser than previous priority started by mandatory.
 
-So lets say you want your view to fill the bottom of its superview, you could just use AnonymousRelation instead of declare explicitly:
+So lets say you want your view to fill the bottom of its superview, you could just use `AnonymousRelation` instead of declare explicitly:
 
 ```swift
 myView.plan {
@@ -173,7 +173,7 @@ myView.plan {
 ```
 
 ### Related Anchor
-If your AnonymousRelation anchor is different than your anchor, you could use `RelatedAnchor<NSLayoutXAxisAnchor>`. Its actually the anchor extractor from `AnonymousRelation`:
+If your `AnonymousRelation` anchor is different than your anchor, you could use `RelatedAnchor<NSLayoutXAxisAnchor>`. Its actually the anchor extractor from `AnonymousRelation`:
 
 ```swift
 myView.plan {
@@ -191,7 +191,7 @@ There are some shortcut for Positioning. For center anchor:
 * `func center(_ relation: LayoutRelation<CoordinateOffsets>, to view: UIView, priority: UILayoutPriority? = nil) -> Self`
 * `func center(_ relation: LayoutRelation<CoordinateOffsets>, to anchor: AnonymousRelation, priority: UILayoutPriority? = nil) -> Self`
 
-the `CoordinateOffsets` is struct which contains `xOffset` and `yOffset`. The center is shortcut to centerX and centerY, it will automatically assign `NSLayoutConstraints` relation to same center anchor to the `UIView` or `AnonymousRelation`. Example:
+the `CoordinateOffsets` is struct which contains `xOffset` and `yOffset`. The center is shortcut to `centerX` and `centerY`, it will automatically assign `NSLayoutConstraints` relation to same center anchor to the `UIView` or `AnonymousRelation`. Example:
 
 ```swift
 myView.plan {
@@ -216,7 +216,7 @@ myView.plan {
 For all edges:
 * `func edges(_ relation: LayoutRelation<InsetsConvertible>, to anchor: AnonymousRelation, priority: UILayoutPriority? = nil) -> Self`
 
-It will automatically assign top, left, bottom, right anchor to `UIView` or `AnonymousRelation` same anchors. Example:
+It will automatically assign `top`, `left`, `bottom` and `right` anchor to `UIView` or `AnonymousRelation` same anchors. Example:
 
 ```swift
 myView.plan {
@@ -230,29 +230,29 @@ For any specific position:
 * `func inBetween(of view: UIView, and otherView: UIView, _ position: MiddlePosition, priority: UILayoutPriority? = nil) -> Self`
 
 Array of `LayoutEdge` have static var extensions which are:
-* `topLeft` which is [.top, .left]
-* `topRight` which is [.top, .right]
-* `bottomLeft` which is [.bottom, .left]
-* `bottomRight` which is [.bottom, .right]
-* `fullLeft` which is [.left, .top, .bottom]
-* `fullRight` which is [.right, .top, .bottom]
-* `fullBottom` which is [.bottom, .left, .right]
-* `fullTop` which is [.top, .left, .right]
-* `edges` which is [.top, .bottom, .left, .right]
+* **topLeft** which is `[.top, .left]`
+* **topRight** which is `[.top, .right]`
+* **bottomLeft** which is `[.bottom, .left]`
+* **bottomRight** which is `[.bottom, .right]`
+* **fullLeft** which is `[.left, .top, .bottom]`
+* **fullRight** which is `[.right, .top, .bottom]`
+* **fullBottom** which is `[.bottom, .left, .right]`
+* **fullTop** which is `[.top, .left, .right]`
+* **edge**` which is `[.top, .bottom, .left, .right]`
 
 `RelatedPosition` is enumeration which are:
-* `topOf(UIView)` which will mark bottom to be at top of other `UIView`
-* `bottomOf(UIView)` which will mark top to be at bottom of other `UIView`
-* `leftOf(UIView)` which will mark right to be at left of other `UIView`
-* `rightOf(UIView)` which will mark left to be at right of other `UIView`
-* `topOfAndParallelWith(UIView)` which same as topOf, but with same left and right as other `UIView`
-* `bottomOfAndParallelWith(UIView)` which same as bottomOf, but with same left and right as other `UIView`
-* `leftOfAndParallelWith(UIView)` which same as leftOf, but with same top and bottom as other `UIView`
-* `rightOfAndParallelWith(UIView)` which same as rightOf, but with same top and bottom as other `UIView`
+* **topOf(UIView)** which will mark bottom to be at top of other `UIView`
+* **bottomOf(UIView)** which will mark top to be at bottom of other `UIView`
+* **leftOf(UIView)** which will mark right to be at left of other `UIView`
+* **rightOf(UIView)** which will mark left to be at right of other `UIView`
+* **topOfAndParallelWith(UIView)** which same as topOf, but with same left and right as other `UIView`
+* **bottomOfAndParallelWith(UIView)** which same as bottomOf, but with same left and right as other `UIView`
+* **leftOfAndParallelWith(UIView)** which same as leftOf, but with same top and bottom as other `UIView`
+* **rightOfAndParallelWith(UIView)** which same as rightOf, but with same top and bottom as other `UIView`
 
-`MiddlePosition` is enumeration with LayoutRelation<InsetsConvertible> parameter:
-* horizontally(LayoutRelation<InsetsConvertible>)
-* vertically(LayoutRelation<InsetsConvertible>)
+`MiddlePosition` is enumeration with `LayoutRelation<InsetsConvertible>` parameter:
+* **horizontally(LayoutRelation<InsetsConvertible>)**
+* **vertically(LayoutRelation<InsetsConvertible>)**
 
 Example:
 
@@ -297,13 +297,13 @@ this one could be used to plan any dimension constraints with any `NSLayoutDimen
 this one could be used to plan any dimension constraints against any constant.
 
 The `InterRelation` is the enumeration with generic parameter:
-* `moreThanTo(Related)`
-* `lessThanTo(Related)`
-* `equalTo(Related)`
+* **moreThanTo(Related)**
+* **lessThanTo(Related)**
+* **equalTo(Related)**
 
-and `LayoutDimension` is enumeration of Dimension:
-* `height`
-* `width`
+and `LayoutDimension` is enumeration of dimension:
+* **height**
+* **width**
 
 multiplier is the value which will be multiplied dimension anchor. The constant will be added to the dimension.
 
