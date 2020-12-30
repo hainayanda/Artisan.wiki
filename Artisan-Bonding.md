@@ -4,10 +4,10 @@ Artisan Bonding is UI data binding mechanism that Artisan have. It could be just
 This page divided by 3 section which some have subsections:
 
 * **[Observable State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#observable-state)**
-> **[Basic Observing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-observing)**
-> **[Delaying Observer Set Call](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#delaying-observer-set-call)**
-> **[Removing Observer](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#removing-observer)**
-> **[Manual Invoke](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#manual-invoke)**
+> * **[Basic Observing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-observing)**
+> * **[Delaying Observer Set Call](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#delaying-observer-set-call)**
+> * **[Removing Observer](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#removing-observer)**
+> * **[Manual Invoke](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#manual-invoke)**
 * **[View State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#view-state)**
 * **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planning)**
 
