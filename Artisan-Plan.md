@@ -71,7 +71,7 @@ if we sort all the option from the fastest to the slowest it could be like this:
 * startFresh
 * renew
 
-but even the `append` is the fastest, you better just use this if you want to plan once, otherwise you will have multiple duplicated constraints.
+but even if the `append` is the fastest, you better just use this if you want to plan once, otherwise you will have multiple duplicated constraints.
 
 ***
 
