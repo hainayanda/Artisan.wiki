@@ -2,6 +2,21 @@
 
 Artisan Plan is Artisan way to plan NSLayoutConstraints and UIView hierarchy. The syntax is designed so it could be read just like english language.
 
+This page divided by 4 section which every section have some subsection:
+* **[Basic](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#basic)**
+> * **[PlanDelegate](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#plandelegate)**
+> * **[PlanningOption](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#planningoption)**
+* **[View Hierarchy](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#view-hierarchy)**
+* **[View Position](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#view-position)**
+> * **[Basic Positioning](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#basic-positioning)**
+> * **[Related Anchor](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#related-anchor)**
+> * **[Positioning Shortcut](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#positioning-shortcut)**
+* **[View Dimension](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#view-dimension)**
+> * **[Basic Dimensioning](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#basic-dimensioning)**
+> * **[Dimensioning Shortcut](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#dimensioning-shortcut)**
+
+***
+
 ## Basic
 there are two method to start planning which can be called from both any `UIView` or `UIViewController`:
 * `func plan(withDelegate delegate: PlanDelegate? = nil, _ options: PlanningOption = .append, _ layouter: (LayoutPlaner<Self>) -> Void)`
@@ -13,6 +28,12 @@ as you can see in the name, `plan` is used to create plan for the UIView or view
 someView.plan { somePlan in
     // start planing for someView
     // somePlan will be LayoutPlaner<SomeViewType>
+    somePlan.edges(.equal, to: .parent)
+        .planContent { someViewContent in
+            // someViewContent will be LayoutPlan<SomeViewType>
+            // LayoutPlan cannot plan any position or dimension for someView
+            // LayoutPlan only can be used to fit subviews and plan those subviews instead
+        }
 }
 ```
 
@@ -57,6 +78,8 @@ if we sort all the option from the fastest to the slowest it could be like this:
 
 but even the `append` is the fastest, you better just use this if you want to plan once, otherwise you will have multiple duplicated constraints.
 
+***
+
 ## View Hierarchy
 The hierarchy of View is just like how the closure declared in your code:
 ```swift
@@ -89,10 +112,12 @@ the compatible type to be passed in fit method are:
 If you pass `UIViewController`, it will be automatically added `UIViewController` view as child and put the `UIViewController` as child of its current `UIViewController`.
 You could `planContent` as much as you need, it will fit all the View just like how you write it.
 
+***
+
 ## View Position
 
 ### Basic Positioning
-Positioning a View is easy. You just need to declare which anchor should have relation to which anchor by using `plan` method:
+Positioning a View is easy. You just need to declare which anchor should have relation to others:
 
 ```swift
 myView.plan {
@@ -107,7 +132,7 @@ myView.plan {
 
 the anatomy of position plan is:
 
-_func **anchor_name**(__ _relation: **LayoutRelation<CGFloat>**, to anchor: **other_anchor**, priority: UILayoutPriority? = nil) -> Planner_
+> _func **anchor_name**(__ _relation: **LayoutRelation<CGFloat>**, to anchor: **other_anchor**, priority: UILayoutPriority? = nil) -> Planner_
 
 which _anchor_name_ could be:
 * top
@@ -166,7 +191,7 @@ myView.plan {
 
 so instead of call the previous anchor explicitly, you call them like that.
 
-### Shortcut
+### Positioning Shortcut
 There are some shortcut for Positioning. For center anchor:
 * `func center(_ relation: LayoutRelation<CoordinateOffsets>, to view: UIView, priority: UILayoutPriority? = nil) -> Self`
 * `func center(_ relation: LayoutRelation<CoordinateOffsets>, to anchor: AnonymousRelation, priority: UILayoutPriority? = nil) -> Self`
@@ -243,5 +268,62 @@ myView.plan {
 }
 otherView.plan {
     $0.inBetween(of: myView, and: anyView, .horizontally(.equalTo(8)))
+}
+```
+
+***
+
+## View Dimension
+
+### Basic Dimensioning
+Create dimension constraints for a View is easy. You just need to declare which anchor should have relation to others:
+
+```swift
+myView.plan {
+    $0.height(.equalTo(otherView.heightAnchor), multiplyBy: 2)
+        .width(.equalTo(.parent), .width)
+        .height(.lessThanTo(100))
+        .width(.moreThanTo(100))
+}
+```
+
+The anatomy of dimension plan is:
+
+> _func **dimension_name**(__ _relation: **InterRelation of AnonymousRelation**, __ _dimension: **LayoutDimension**, multiplyBy multiplier: CGFloat, constant: CGFloat, priority: UILayoutPriority? = nil) -> Planner_
+
+this one could be used to plan any dimension constraints with any `AnonymousRelation` dimension anchor. The other dimension plan is:
+
+> _func **dimension_name**(__ _relation: **InterRelation of NSLayoutDimension**, multiplyBy multiplier: CGFloat, constant: CGFloat, priority: UILayoutPriority? = nil) -> Planner_
+
+this one could be used to plan any dimension constraints with any `NSLayoutDimension` anchor. The last dimension plan is:
+
+> _func **dimension_name**(__ _relation: **InterRelation of CGFloat**, priority: UILayoutPriority? = nil) -> Planner_
+
+this one could be used to plan any dimension constraints against any constant.
+
+The `InterRelation` is the enumeration with generic parameter:
+* `moreThanTo(Related)`
+* `lessThanTo(Related)`
+* `equalTo(Related)`
+
+and `LayoutDimension` is enumeration of Dimension:
+* `height`
+* `width`
+
+multiplier is the value which will be multiplied dimension anchor. The constant will be added to the dimension.
+
+### Dimensioning Shortcut
+There are some shortcut for Dimensioning which are:
+* `func size(_ relation: InterRelation<CGSize>, priority: UILayoutPriority? = nil) -> Self`
+* `func size(_ relation: InterRelation<UIView>, multiplyBy multiplier: CGFloat = 1, constant: CGFloat = 0, priority: UILayoutPriority? = nil) -> Self`
+
+both will automatically assign both width and height constraints towards CGSize constant or UIView size. Example:
+
+```swift
+myView.plan {
+    $0.size(.equalTo(otherView), multiplyBy: 2)
+}
+otherView.plan {
+    $0.size(.equalTo(.init(width: 24, height: 24)))
 }
 ```
