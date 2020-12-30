@@ -10,10 +10,10 @@ This wiki is divided into 5 part:
 * **[Reference](https://github.com/nayanda1/Artisan/wiki#reference)**
 
 ## Introduction
-Artisan is created as a complement of UIKit so it could be used with more modern approach. 
+Artisan is created as a complement of `UIKit` so it could be used with more modern approach. 
 
 Some problems which Artisan try to eliminate is:
-* many of storyboard problem
+* many of Storyboard problem
 * UI change difficulties with XIB and Storyboard
 * debug difficulties with XIB and Storyboard
 
@@ -23,7 +23,7 @@ Some features which Artisan provide is:
 * base framework for MVVM architecture
 
 ## Artisan Plan
-Artisan Plan is Artisan way to build a NSLayoutConstraints. 
+Artisan Plan is Artisan way to build a `NSLayoutConstraints`. 
 
 Instead of doing this:
 
@@ -62,7 +62,7 @@ planContent { plan in
 you could read more about Artisan Plan mechanism here
 
 ## Artisan Bonding
-Artisan Bonding is UI data binding mechanism that Artisan have. Lets say you have UISearchBar and want to bind the search phrase into String variable named searchPhrase:
+Artisan Bonding is UI data binding mechanism that Artisan have. Lets say you have `UISearchBar` and want to bind the search phrase into `String` variable named `searchPhrase`:
 
 ```swift
 class MyViewController: UIViewController {
@@ -76,7 +76,7 @@ class MyViewController: UIViewController {
 }
 ```
 
-You could do this to make your searchPhrase always changing according to the searchBar.text and if you assign any text to searchPhrase, it will change searchBar.text too.
+You could do this to make your `searchPhrase` always changing according to the `searchBar.text` and if you assign any text to `searchPhrase`, it will change `searchBar.text` too.
 
 ```swift
 class MyViewController: UIViewController {
@@ -129,12 +129,12 @@ class MyViewController: UIViewController {
 you could read more about Artisan Bonding mechanism here
 
 ## Artisan Fragment
-Artisan Fragment is the base of Component Based View in Artisan. The fragment is actually just UIView, UITableViewCell and UICollectionViewCell but with planned subviews. There are basically three type of Fragment that you could use:
+Artisan Fragment is the base of Component Based View in Artisan. The fragment is actually just `UIView`, `UITableViewCell` and `UICollectionViewCell` but with planned subviews. There are basically three type of Fragment that you could use:
 * Fragment (protocol)
 * TableFragmentCell
 * CollectionFragmentCell
 
-Fragment protocol have one mandatory method which is `func planContent(_ plan: InsertablePlan)` which will be called when the fragment is added into the UIView using Artisan Plan. Basically those method are the one responsible to plan how the subviews of the fragment arranged.
+Fragment protocol have one mandatory method which is `func planContent(_ plan: InsertablePlan)` which will be called when the fragment is added into the `UIView` using Artisan Plan. Basically those method are the one responsible to plan how the subviews of the fragment arranged.
 Example of Fragment:
 
 ```swift
@@ -174,11 +174,11 @@ class MyFragment: UIView, Fragment {
 }
 ```
 
-TableFragmentCell is Fragment that extend UITableViewCell and CollectionFragmentCell is Fragment that extend UICollectionViewCell.
+`TableFragmentCell` is `Fragment` that extend `UITableViewCell` and `CollectionFragmentCell` is `Fragment` that extend `UICollectionViewCell`.
 you could read more about Artisan Fragment here
 
 ## Artisan Mediator AKA ViewModel
-Artisan Mediator is the base for ViewModel in MVVM Architecture that Artisan have. There are basically three type of abstract Mediator that you could use:
+Artisan Mediator is the base for View Model in MVVM Architecture that Artisan have. There are basically three type of abstract Mediator that you could use:
 * ViewMediator<View>
 * CollectionViewCellMediator<Cell>
 * TableViewCellMediator<Cell>
@@ -200,9 +200,9 @@ class MyFragmentVM: ViewMediator<MyFragment> {
 }
 ```
 
-ViewMediator generic `View` could be matched with any NSObject, but it's better to matched it with UIViewController and UIView which extends Fragment.
-CollectionViewCellMediator generic `Cell` could be matched with any UICollectionViewCell, but it's better to matched it with CollectionFragmentCell.
-TableViewCellMediator generic `Cell` could be matched with any UITableViewCell, but it's better to matched it with TableFragmentCell.
+`ViewMediator` generic `View` could be matched with any `NSObject`, but it's better to matched it with any type of `UIViewController` or `UIView` which extends `Fragment`.
+`CollectionViewCellMediator` generic `Cell` could be matched with any `UICollectionViewCell`, but it's better to matched it with `CollectionFragmentCell` which will give you more feature instead of using basic `UICollectionViewCell`.
+`TableViewCellMediator` generic `Cell` could be matched with any `UITableViewCell`, but it's better to matched it with `TableFragmentCell` which will give you more feature instead of using basic `UITableViewCell`.
 you could read more about Artisan Mediator here
 
 ## Tutorial
