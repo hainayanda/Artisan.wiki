@@ -6,6 +6,7 @@ This wiki is divided into 5 part:
 * **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding)**
 * **[Artisan Fragment](https://github.com/nayanda1/Artisan/wiki#artisan-fragment)**
 * **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel)**
+* **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features)**
 * **[Tutorial](https://github.com/nayanda1/Artisan/wiki#tutorial)**
 * **[Reference](https://github.com/nayanda1/Artisan/wiki#reference)**
 
@@ -204,6 +205,15 @@ class MyFragmentVM: ViewMediator<MyFragment> {
 `CollectionViewCellMediator` generic `Cell` could be matched with any `UICollectionViewCell`, but it's better to matched it with `CollectionFragmentCell` which will give you more feature instead of using basic `UICollectionViewCell`.
 `TableViewCellMediator` generic `Cell` could be matched with any `UITableViewCell`, but it's better to matched it with `TableFragmentCell` which will give you more feature instead of using basic `UITableViewCell`.
 you could read more about Artisan Mediator here
+
+## Artisan Extra Features
+Artisan have extra features which some are:
+- UICollectionView default data source manager
+- UITableView default data source manager
+- Many UIKit extensions
+- And more
+
+You could read about all of this features here
 
 ## Tutorial
 You could read the tutorial here
