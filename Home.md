@@ -23,6 +23,8 @@ Some features which Artisan provide is:
 * UI data binding
 * base framework for MVVM architecture
 
+***
+
 ## Artisan Plan
 Artisan Plan is Artisan way to build a `NSLayoutConstraints`. 
 
@@ -61,6 +63,8 @@ planContent { plan in
 ```
 
 you could read more about Artisan Plan mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+
+***
 
 ## Artisan Bonding
 Artisan Bonding is UI data binding mechanism that Artisan have. Lets say you have `UISearchBar` and want to bind the search phrase into `String` variable named `searchPhrase`:
@@ -128,6 +132,8 @@ class MyViewController: UIViewController {
 ```
 
 you could read more about Artisan Bonding mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
+
+***
 
 ## Artisan Fragment
 Artisan Fragment is the base of Component Based View in Artisan. The fragment is actually just `UIView`, `UITableViewCell` and `UICollectionViewCell` but with planned subviews. There are basically three type of Fragment that you could use:
@@ -206,6 +212,8 @@ class MyFragmentVM: ViewMediator<MyFragment> {
 `TableViewCellMediator` generic `Cell` could be matched with any `UITableViewCell`, but it's better to matched it with `TableFragmentCell` which will give you more feature instead of using basic `UITableViewCell`.
 you could read more about Artisan Mediator here
 
+***
+
 ## Artisan Extra Features
 Artisan have extra features which some are:
 - UICollectionView default data source manager
@@ -215,8 +223,12 @@ Artisan have extra features which some are:
 
 You could read about all of this features here
 
+***
+
 ## Tutorial
 You could read the tutorial here
+
+***
 
 ## Reference
 You could see the reference here
