@@ -221,7 +221,7 @@ Artisan have extra features which some are:
 - Many UIKit extensions
 - And more
 
-You could read about all of this features here
+You could read about all of this features [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 
 ***
 
