@@ -10,6 +10,7 @@ This page divided by 3 section which some have subsections:
 > * **[Manual Invoke](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#manual-invoke)**
 * **[View State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#view-state)**
 > * **[Basic Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-bonding)**
+> * **[Apply and Map](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#apply-and-map)**
 > * **[Partial Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#partial-bonding)**
 > * **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planning)**
 
@@ -163,8 +164,8 @@ class MyClass {
 
     @ViewState var text: String?
 
-    func observeSome() {
-        $some.bonding(with: textField, \.text)
+    func observeText() {
+        $text.bonding(with: textField, \.text)
     }
 }
 ```
@@ -181,7 +182,7 @@ class MyClass {
     @ViewState var text: String?
 
     func observeSome() {
-        $some.bonding(with: textField, \.text)
+        $text.bonding(with: textField, \.text)
             .viewDidSet(then: { textField, changes in
                 // do something with changes
             })
@@ -200,7 +201,7 @@ class MyClass {
     @ViewState var text: String?
 
     func observeSome() {
-        $some.bonding(with: textField, \.text)
+        $text.bonding(with: textField, \.text)
             .observe(observer: self)
             .delayMultipleSetTrigger(by: 1)
             .didSet(then: { observer, changes in
@@ -209,6 +210,30 @@ class MyClass {
     }
 }
 ```
+
+### Apply and Map
+There are two other method for two way binding `map(from:_:)` and `apply(into:_:)`:
+* `map(from:_:)` same like basic bonding, but will assign the current value from UI Data to ViewState during bonding
+* `apply(into:_:)` same like basic bonding, but will assign the current value from ViewState to UI Data during bonding
+
+Example:
+```swift
+class MyClass {
+
+    var textField: UITextField = .init()
+    var imageView: UIImageView = .init()
+
+    @ViewState var text: String?
+    @ViewState var image: UIImage?
+
+    func observeTextAndImage() {
+        $text.map(from: textField, \.text)
+        $image.apply(into: imageView, \.image)
+    }
+}
+```
+
+The rest are the same just like basic bonding.
 
 ### Partial Bonding
 
@@ -221,8 +246,8 @@ class MyClass {
 
     @ViewState var text: String?
 
-    func observeSome() {
-        $some.partialBonding(with: textField, \.text)
+    func observeText() {
+        $text.bonding(with: textField, \.text)
             .observe(observer: self)
             .delayMultipleSetTrigger(by: 1)
             .didSet(then: { observer, changes in
@@ -234,7 +259,29 @@ class MyClass {
 
 It will change the `text` when the `textField.text` change, but it will not change `textField.text` if you assign any value into the `text`. The rest are the same with basic bonding.
 
-***
-
 ### Bonding When Planing
-Bonding can be occurs when planing. To read more about Artisan Plan read [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+Bonding can be occurs when planing. To read more about Artisan Plan read [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan). You could apply or map during planning. you just need to call `apply` or `map` method:
+
+```swift
+class MyClass: UIViewController {
+
+    var textField: UITextField = .init()
+    var imageView: UIImageView = .init()
+
+    @ViewState var text: String?
+    @ViewState var image: UIImage?
+
+    func planing() {
+        planContent { plan in
+            plan.fit(textField)
+                .at(.fullTop, of: .parent)
+                .map(\.text, into: $text)
+            plan.fit(imageView)
+                .at(.fullBottom, of: .parent)
+                .height(equalTo(120))
+                .apply(\.image, from: $image)
+        }
+    }
+}
+```
+The above example will be plan `textField` and map its text into `text` state, and then plan `imageView` and apply its image with `image` state.
