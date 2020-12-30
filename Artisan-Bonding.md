@@ -12,7 +12,7 @@ This page divided by 3 section which some have subsections:
 > * **[Basic Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-bonding)**
 > * **[Apply and Map](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#apply-and-map)**
 > * **[Partial Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#partial-bonding)**
-> * **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planning)**
+> * **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planing)**
 
 ***
 
