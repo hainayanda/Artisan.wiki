@@ -1,7 +1,7 @@
 # Artisan Bonding
 Artisan Bonding is UI data binding mechanism that Artisan have. It could be just for the sake of Observing changes in Value too.
 
-This page divided by 3 section which some have subsections:
+This page divided by 2 section which all have subsections:
 
 * **[Observable State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#observable-state)**
 > * **[Basic Observing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-observing)**
