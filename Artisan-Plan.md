@@ -26,13 +26,10 @@ as you can see in the name, `plan` is used to create plan for the UIView or view
 
 ```swift
 someView.plan { somePlan in
-    // start planing for someView
-    // somePlan will be LayoutPlaner<SomeViewType>
     somePlan.edges(.equal, to: .parent)
         .planContent { someViewContent in
-            // someViewContent will be LayoutPlan<SomeViewType>
-            // LayoutPlan cannot plan any position or dimension for someView
-            // LayoutPlan only can be used to fit subviews and plan those subviews instead
+            someViewContent.fit(otherView)
+                .at(.topLeft, of: .parent)
         }
 }
 ```
@@ -41,10 +38,8 @@ on the other hand, planContent could be used if you want to bypass those plan an
 
 ```swift
 someView.planContent { someContentPlan in
-    // start planing for someView
-    // someContentPlan will be LayoutPlan<SomeViewType>
-    // LayoutPlan cannot plan any position or dimension for someView
-    // LayoutPlan only can be used to fit subviews and plan those subviews instead
+    someContentPlan.fit(otherView)
+        .at(.topLeft, of: .parent)
 }
 ```
 
