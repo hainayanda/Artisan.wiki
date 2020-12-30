@@ -2,11 +2,11 @@
 
 This wiki is divided into 5 part:
 * **[Introduction](https://github.com/nayanda1/Artisan/wiki#introduction)**
-* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
-* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
-* **[Artisan Fragment](https://github.com/nayanda1/Artisan/wiki#artisan-fragment)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
-* **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
-* **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
+* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
+* **[Artisan Fragment](https://github.com/nayanda1/Artisan/wiki#artisan-fragment---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
+* **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
+* **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 * **[Tutorial](https://github.com/nayanda1/Artisan/wiki#tutorial)**
 * **[Reference](https://github.com/nayanda1/Artisan/wiki#reference)**
 
@@ -25,7 +25,7 @@ Some features which Artisan provide is:
 
 ***
 
-## Artisan Plan
+## Artisan Plan - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
 Artisan Plan is Artisan way to build a `NSLayoutConstraints`. 
 
 Instead of doing this:
@@ -66,7 +66,7 @@ you could read more about Artisan Plan mechanism [here](https://github.com/nayan
 
 ***
 
-## Artisan Bonding
+## Artisan Bonding - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
 Artisan Bonding is UI data binding mechanism that Artisan have. Lets say you have `UISearchBar` and want to bind the search phrase into `String` variable named `searchPhrase`:
 
 ```swift
@@ -135,7 +135,7 @@ you could read more about Artisan Bonding mechanism [here](https://github.com/na
 
 ***
 
-## Artisan Fragment
+## Artisan Fragment - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
 Artisan Fragment is the base of Component Based View in Artisan. The fragment is actually just `UIView`, `UITableViewCell` and `UICollectionViewCell` but with planned subviews. There are basically three type of Fragment that you could use:
 * Fragment (protocol)
 * TableFragmentCell
@@ -184,7 +184,7 @@ class MyFragment: UIView, Fragment {
 `TableFragmentCell` is `Fragment` that extend `UITableViewCell` and `CollectionFragmentCell` is `Fragment` that extend `UICollectionViewCell`.
 you could read more about Artisan Fragment [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
 
-## Artisan Mediator AKA ViewModel
+## Artisan Mediator AKA ViewModel - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
 Artisan Mediator is the base for View Model in MVVM Architecture that Artisan have. There are basically three type of abstract Mediator that you could use:
 * ViewMediator<View>
 * CollectionViewCellMediator<Cell>
@@ -214,7 +214,7 @@ you could read more about Artisan Mediator [here](https://github.com/nayanda1/Ar
 
 ***
 
-## Artisan Extra Features
+## Artisan Extra Features - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 Artisan have extra features which some are:
 - UICollectionView default data source manager
 - UITableView default data source manager
