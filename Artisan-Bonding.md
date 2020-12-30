@@ -103,8 +103,8 @@ The observe method actually have 3 parameters which 2 of them are optional:
 
 * `func observe<Observer: AnyObject>(observer: Observer, on dispatcher: DispatchQueue, syncIfPossible: Bool) -> PropertyObservers<Observer, Wrapped>`
 
-`dispatcher` is the `DispatchQueue` where the observing closure will be run, if this is empty, it will use the same OperationQueue where the observing use.
-default value of `syncIfPossible` is true. if this is true, then it will check the current dispatcher when event is triggered, if the current dispatcher is the same as observing dispatcher, it will run right away synchronously. If the value is false, it will dispatch the observing closure asynchronously into the dispatcher. Example:
+`dispatcher` is the `DispatchQueue` where the observing closure will be run, if this is empty, it will use the same `DispatchQueue` when the observer first registered or use main if fail to get the current `DispatchQueue`.
+default value of `syncIfPossible` is true. if this is true, then it will check the current `DispatchQueue` when event is triggered and if the current `DispatchQueue` is the same as observing `DispatchQueue`, it will run right away synchronously. If the value is false, it will dispatch the observing closure asynchronously into the observer dispatcher. Example:
 
 ```swift
 class MyClass {
