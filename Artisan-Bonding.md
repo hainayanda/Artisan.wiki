@@ -9,7 +9,9 @@ This page divided by 3 section which some have subsections:
 > * **[Removing Observer](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#removing-observer)**
 > * **[Manual Invoke](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#manual-invoke)**
 * **[View State](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#view-state)**
-* **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planning)**
+> * **[Basic Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#basic-bonding)**
+> * **[Partial Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#partial-bonding)**
+> * **[Bonding When Planing](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding#bonding-when-planning)**
 
 ***
 
@@ -150,7 +152,89 @@ You could invoke didSet manually so it will call all observers closure by call:
 
 ## View State
 
+### Basic Bonding
+
+`ViewState` is actually subclass of `ObservableState`, but with UI Data Binding capabilities. To bind any View State with UI Data, all you need to do is call `bonding` method:
+
+```swift
+class MyClass {
+
+    var textField: UITextField = .init()
+
+    @ViewState var text: String?
+
+    func observeSome() {
+        $some.bonding(with: textField, \.text)
+    }
+}
+```
+
+At the above example, the `text` will be bond with `textField.text` which means if `textField.text` is changing, the `text` will be change too. It will apply for `text` too, when the `text` is change, then `textField.text` will be changed too. This called two way binding. `ViewState` can only be bond with one View data
+
+You could also observe any change occurs in the view by using `viewDidSet` method:
+
+```swift
+class MyClass {
+
+    var textField: UITextField = .init()
+
+    @ViewState var text: String?
+
+    func observeSome() {
+        $some.bonding(with: textField, \.text)
+            .viewDidSet(then: { textField, changes in
+                // do something with changes
+            })
+    }
+}
+```
+
+Which will only be called when there's changes from the view. This closure is different than observer method, it will only be assigned for one closure at a time.
+Fortunately since the `ViewState` is subclass of `ObservableState`, you could always use observe method like you could do with `ObservableState`:
+
+```swift
+class MyClass {
+
+    var textField: UITextField = .init()
+
+    @ViewState var text: String?
+
+    func observeSome() {
+        $some.bonding(with: textField, \.text)
+            .observe(observer: self)
+            .delayMultipleSetTrigger(by: 1)
+            .didSet(then: { observer, changes in
+                // do something with changes
+            })
+    }
+}
+```
+
+### Partial Bonding
+
+Partial bonding is when you just want the state is just read the value from UI but cannot do any assignment. To do partial bonding, you could just call `partialBonding` method:
+
+```swift
+class MyClass {
+
+    var textField: UITextField = .init()
+
+    @ViewState var text: String?
+
+    func observeSome() {
+        $some.partialBonding(with: textField, \.text)
+            .observe(observer: self)
+            .delayMultipleSetTrigger(by: 1)
+            .didSet(then: { observer, changes in
+                // do something with changes
+            })
+    }
+}
+```
+
+It will change the `text` when the `textField.text` change, but it will not change `textField.text` if you assign any value into the `text`. The rest are the same with basic bonding.
+
 ***
 
-## Bonding When Planing
+### Bonding When Planing
 Bonding can be occurs when planing. To read more about Artisan Plan read [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
