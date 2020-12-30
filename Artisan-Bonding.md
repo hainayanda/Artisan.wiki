@@ -192,7 +192,7 @@ class MyClass {
 }
 ```
 
-Which will only be called when there's changes from the view. This closure is different than observer method, it will only be assigned for one closure at a time.
+Which will only be called when there's changes from the view. This closure is different than observer method, it will only be assigned with one closure at a time.
 Fortunately since the `ViewState` is subclass of `ObservableState`, you could always use observe method like you could do with `ObservableState`:
 
 ```swift
