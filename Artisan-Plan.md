@@ -220,7 +220,7 @@ It will automatically assign `top`, `left`, `bottom` and `right` anchor to `UIVi
 
 ```swift
 myView.plan {
-    $0.edges(equalTo(16), to: .parent)
+    $0.edges(.equalTo(16), to: .parent)
 }
 ```
 
