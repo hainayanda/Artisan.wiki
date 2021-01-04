@@ -7,6 +7,7 @@ This page is divided into 2 section which all have subsections:
 > * **[Mediator Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#mediator-bonding)**
 > * **[UIViewController Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#uiviewcontroller-mediator)**
 > * **[UIView Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#uiview-mediator)**
+> * **[ObservableView and ObservingMediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#observableview-and-observingmediator)**
 * **[Cell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#cell-mediator)**
 > * **[TableViewCell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#tableviewcell-mediator)**
 > * **[CollectionViewCell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#collectionviewcell-mediator)**
@@ -104,7 +105,82 @@ In those case, you could override this method to do something when that happened
 
 ### UIViewController Mediator
 
+You could use basic `ViewMediator` to create `ViewModel` for any `UIViewController`:
+
+```swift
+class SearchScreen: UIViewController {
+    ...
+    ...
+    ...
+}
+
+class SearchScreenVM: ViewMediator<SearchScreen> {
+    ...
+    ...
+    ...
+
+    @ViewState var searchPhrase: String?
+    
+    override func bonding(with view: EventSearchScreen) {
+        super.bonding(with: view)
+        $searchPhrase.bonding(with: view.searchBar, \.text)
+            .observe(observer: self)
+            .delayMultipleSetTrigger(by: .fastest)
+            .didSet(thenCall: EventSearchScreenVM.search(for:))
+    }
+
+    ...
+    ...
+    ...
+}
+```
+
+Just do apply (or map) when you want to show the `UIViewController`
+
+```swift
+func routeToSearch(from origin: UIViewController) {
+    let screen = SearchScreen()
+    let mediator = SearchScreenVM()
+    mediator.apply(to: screen)
+    origin.present(screen, animated: true, completion: nil)
+}
+```
+
 ### UIView Mediator
+
+You could use basic `ViewMediator` to create `ViewModel` for any `UIView`:
+
+```swift
+class TitledImage: UIView, Fragment {
+    ...
+    ...
+    ...
+}
+
+class TitledImageVM: ViewMediator<TitledImage> {
+    @ViewState var image: UIImage?
+    @ViewState var title: String?
+    
+    override func bonding(with view: TitledImage) {
+        $image.bonding(with: view.imageView, \.image)
+        $title.bonding(with: view.titleLabel, \.text)
+    }
+
+    ...
+    ...
+    ...
+}
+```
+
+Just do apply (or map) when you want to bind the `UIView`
+
+```swift
+let view = TitledImage()
+let mediator = TitledImageVM()
+mediator.apply(to: screen)
+```
+
+### ObservableView and ObservingMediator
 
 ***
 
