@@ -1,5 +1,5 @@
 # Artisan Mediator
-Artisan Mediator is the ViewModel in MVVM Architecture in Artisan.
+Artisan Mediator is the ViewModel in MVVM Architecture in Artisan. You should read about [Artisan Fragment](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment) and [`Artisan Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding) before you read this further.
 
 This page is divided into 2 section which all have subsections:
 
@@ -15,7 +15,92 @@ This page is divided into 2 section which all have subsections:
 
 ## View Mediator
 
+`ViewMediator` is the base class for MVVM `ViewModel` in Artisan. its declared like this:
+
+**open class ViewMediator<View: NSObject>: NSObject, BondableMediator**
+
+the View generic parameter could be assign with any `NSObject` but it better be assigned with `Fragment` or `UIViewController` to get most of its feature. It designed to be where the two way binding and all business logic happen.
+
 ### Mediator Bonding
+
+`ViewMediator` can be bond with `View` by using `apply(to:)` and `map(from:)` methods:
+* `apply(from:)` will assign the current value from UI Data to ViewState during bonding
+* `map(to:)` will assign the current value from ViewState to UI Data during bonding
+
+both of those method will eventually call this method:
+
+**func bonding(with view: View)**
+
+which where the ViewState and View UI Data bonded.
+
+```swift
+class TitledImageVM: ViewMediator<TitledImage> {
+    @ViewState var image: UIImage?
+    @ViewState var title: String?
+    
+    override func bonding(with view: TitledImage) {
+        $image.bonding(with: view.imageView, \.image)
+        $title.bonding(with: view.titleLabel, \.text)
+    }
+}
+```
+
+The `ViewState` will know that `bonding(with:)` is called from `apply(from:)`, `map(to:)` or directly. You could also override this method:
+* `func didInit()` which will be called after `init()`
+* `func willApplying(_ view: View)` which will be called if `apply(from:)` is called before `bonding(with:)` is called
+* `func didApplying(_ view: View)` which will be called if `apply(from:)` is called after `bonding(with:)` is called
+* `func mediatorWillMapped(from view: View)` which will be called if `map(to:)` is called before `bonding(with:)` is called
+* `func mediatorDidMapped(from view: View)` which will be called if `map(to:)` is called after `bonding(with:)` is called
+
+Once the `View` is bond with `ViewMediator` you could get the `View` from `ViewMediator` by calling `view` or get mediator from `View` by calling `mediator`:
+
+```swift
+class TitledImage: UIView, Fragment {
+    lazy var imageView: UIImageView = .init()
+    lazy var titleLabel: UILabel = .init()
+    
+    override func planContent(_ plan: InsertablePlan) {
+        plan.fit(imageView)
+            .at(.fullTop, .equalTo(8), to: .parent)
+        plan.fit(titleLabel)
+            .at(.bottomOf(banner), .equalTo(8))
+            .at(.fullBottom, .equalTo(8), to: .parent)
+    }
+
+    func set(url: URL) {
+        (mediator as? TitledImageVM)?.set(url: url)
+    }
+}
+
+class TitledImageVM: ViewMediator<TitledImage> {
+    @ViewState var image: UIImage?
+    @ViewState var title: String?
+
+    var imageService: ImageService = .default
+    
+    override func bonding(with view: TitledImage) {
+        $image.bonding(with: view.imageView, \.image)
+        $title.bonding(with: view.titleLabel, \.text)
+    }
+
+    func set(url: URL) {
+        imageService(get: url) { [weak self] image in
+            self?.view?.imageView.image = image
+        }
+    }
+}
+```
+
+At that example, `TitledImageVM` can access `TitledImage` by calling `view` and `TitledImage` can access `TitledImageVM` by call mediator. both would return nil if both is not bonded
+
+Bonding could be obsolete on this occasion:
+* `View` is bond with another `ViewMediator` since `View` could only bond with one `ViewMediator`
+* `removeBond()` is called from mediator
+* mediator is deinitialised by ARC
+
+In those case, you could override this method to do something when that happened:
+* `func willLoosingBond(with view: View?)` which will be called if mediator will be loosing bond with `View`
+* `func didLoosingBond(with view: View?)` which will be called after mediator loosing bond with `View`
 
 ### UIViewController Mediator
 
