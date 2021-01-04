@@ -8,6 +8,7 @@ This page is divided into 2 section which all have subsections:
 > * **[UIViewController Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#uiviewcontroller-mediator)**
 > * **[UIView Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#uiview-mediator)**
 > * **[ObservableView](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#observableview)**
+> * **[After Planning Routine](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#after-planning-routine)**
 * **[Cell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#cell-mediator)**
 > * **[TableViewCell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#tableviewcell-mediator)**
 > * **[CollectionViewCell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#collectionviewcell-mediator)**
@@ -233,6 +234,34 @@ extension SearchScreenVM: SearchScreenObserver {
 ```
 
 On the example above, as long as the bonded mediator of `SearchScreen` is implement `SearchScreenObserver`, it will be implicitly cast as `SearchScreenObserver` every time `SearchScreen` call `observer`
+
+### After Planning Routine
+
+All `UIView` and `UIViewController` are implement PlanCompatible:
+
+```swift
+public protocol PlanCompatible {
+    var afterPlanningRoutine: AfterPlanningRoutine { get }
+}
+```
+
+where `afterPlanningRoutine` is enumeration that will determine what should `View` do after doing any planning with bonded `ViewMediator`:
+* **autoApply** which will call mediator's `apply(to:)` method after every planning if already bonded
+* **autoMapped** which will call mediator's `map(from:)` method after every planning if already bonded
+* **none** which will do nothing after every planning
+
+the default value of `afterPlanningRoutine` is `autoApply` for `UIViewController` and `none` for `UIView`. You could override that variable to change the behavior: 
+
+```swift
+class TitledImage: UIView, Fragment {
+
+    override var afterPlanningRoutine: AfterPlanningRoutine { .autoApply }
+
+    ...
+    ...
+    ...
+}
+```
 
 ***
 
