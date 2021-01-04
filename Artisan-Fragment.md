@@ -94,7 +94,7 @@ You're not supposed to implement FragmentCell by yourself but by extend `TableFr
 
 ### Behavior and Phase
 
-As we could see before, the FragmentCell have two properties and one added method:
+As we could see before, the `FragmentCell` have two properties and one added method:
 * `var layoutPhase: CellLayoutingPhase { get }`
 * `var planningBehavior: CellPlanningBehavior { get }`
 * `func planningOption(on phase: CellLayoutingPhase) -> PlanningOption`
@@ -111,10 +111,91 @@ the `planningBehavior` is the behavior of the cell during layouting which could 
 * **planOnEach([CellLayoutingPhase])** which will only call `planContent(_:)` during each given `CellLayoutingPhase`
 * **planIfPossible** which will always call `planContent(_:)` for any `CellLayoutingPhase`
 
-the `planningOption(on:)` will be called before `planContent(_:)` is called by any phase. It will asked what `PlanningOption` you want to use when call `planContent(_:)`. The default is append when `firstLoad` phase and `starFresh` on the other phases. You could read more about `PlanningOption` [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#planningoption).
+the `planningOption(on:)` will be called before `planContent(_:)` is called by any phase. It will asked what `PlanningOption` you want to use when call `planContent(_:)`. The default is append when `firstLoad` phase and `starFresh` on the other phases. You could read more about `PlanningOption` [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan#planningoption). Example:
+
+```swift
+class EventCollectionCell: CollectionFragmentCell {
+    override var planningBehavior: CellPlanningBehavior { .planIfPossible }
+
+    lazy var imageView: UIImageView = .init()
+    
+    override func planContent(_ plan: InsertablePlan) {
+        plan.fit(imageView)
+            .edges(.equal, to: .parent)
+    }
+
+    override func planningOption(on phase: CellLayoutingPhase) -> PlanningOption {
+        switch phase {
+        case .firstLoad:
+            return .append
+        default:
+            return .renew
+        }
+    }
+}
+```
+
+Cell at the example above will always call `planContent(_:)` at any phases, but will only do `append` on `firstLoad` and the rest will be `renew` the current constraints.
 
 If you want to manually call `planContent(_:)` during any phases, you could just call `layoutContentIfNeeded()` it will layout content if the current phase is whitelisted in `planningBehavior` and return `Bool` indicated that the `planContent(_:)` is called or not.
 
 ### Table Fragment Cell
 
+`TableFragmentCell` is the `UITableViewCell` that implement `FragmentCell`. Other than what `UITableViewCell`, `Fragment` and `FragmentCell` feature, it have one method that  could help you determine cell dimension:
+
+**func calculatedCellHeight(for cellWidth: CGFloat) -> CGFloat**
+
+`cellWidth` is the width of the cell which already calculated according to the tableView content width and insets. The default return value is automatic, but it could be came in handy if the cell `NSLayoutConstraints` alone cannot give the exact dimension of the cell. Example:
+
+```swift
+class MyCell: TableFragmentCell {
+    lazy var collectionLayout: UICollectionViewFlowLayout = .init()
+    lazy var collectionView: UICollectionView = .init(frame: .zero, collectionViewLayout: collectionLayout)
+    
+    override func fragmentWillPlanContent() {
+        collectionView.allowsSelection = true
+        collectionView.backgroundColor = .clear
+        collectionView.allowsSelection = true
+        collectionLayout.scrollDirection = .horizontal
+        collectionLayout.itemSize = .init(width: .x64, height: .x48)
+        collectionLayout.minimumInteritemSpacing = .zero
+        collectionLayout.minimumLineSpacing = .zero
+    }
+    
+    override func planContent(_ plan: InsertablePlan) {
+        plan.fit(collectionView)
+            .edges(.equal, to: .parent)
+    }
+    
+    override func calculatedCellHeight(for cellWidth: CGFloat) -> CGFloat {
+        128
+    }
+}
+```
+
+Cell above will have height 128 regarding of how long is cellWidth.
+
 ### Collection Fragment Cell
+
+`CollectionFragmentCell` is the `UICollectionViewCell` that implement `FragmentCell`. Other than what `UICollectionViewCell`, `Fragment` and `FragmentCell` feature, it have one method that  could help you determine cell dimension:
+
+**func calculatedCellSize(for collectionContentSize: CGSize) -> CGSize**
+
+`collectionContentSize` is the size of the calculated collectionView content minus insets. The default return value is automatic, but it could be came in handy if the cell `NSLayoutConstraints` alone cannot give the exact dimension of the cell. Example:
+
+```swift
+class EventCollectionCell: CollectionFragmentCell {
+    lazy var imageView: UIImageView = .init()
+    
+    override func planContent(_ plan: InsertablePlan) {
+        plan.fit(imageView)
+            .edges(.equal, to: .parent)
+    }
+    
+    override func calculatedCellSize(for collectionContentSize: CGSize) -> CGSize {
+        return .init(width: collectionContentSize.width / 3, height: collectionContentSize.width / 3)
+    }
+}
+```
+
+Cell above will be square with side equal to 1/3 `collectionContentSize` side
