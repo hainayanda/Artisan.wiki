@@ -7,7 +7,7 @@ This page is divided into 2 section which all have subsections:
 > * **[Mediator Bonding](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#mediator-bonding)**
 > * **[UIViewController Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#uiviewcontroller-mediator)**
 > * **[UIView Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#uiview-mediator)**
-> * **[ObservableView and ObservingMediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#observableview-and-observingmediator)**
+> * **[ObservableView](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#observableview)**
 * **[Cell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#cell-mediator)**
 > * **[TableViewCell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#tableviewcell-mediator)**
 > * **[CollectionViewCell Mediator](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model#collectionviewcell-mediator)**
@@ -180,7 +180,59 @@ let mediator = TitledImageVM()
 mediator.apply(to: screen)
 ```
 
-### ObservableView and ObservingMediator
+### ObservableView
+
+There is one protocol that give `View` the ability to auto cast `ViewMediator` into `Observer` protocol:
+
+```swift
+public protocol ObservableView {
+    associatedtype Observer
+    var observer: Observer? { get }
+}
+```
+
+Example:
+
+```swift
+protocol SearchScreenObserver {
+    func didTap(_ tableView: UITableView, cell: UITableViewCell, at indexPath: IndexPath)
+}
+
+class SearchScreen: UIViewController, ObservableView {
+    typealias Observer = SearchScreenObserver
+    ...
+    ...
+    ...
+}
+
+extension SearchScreen: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        guard let cell = tableView.cellForRow(at: indexPath) else {
+            return
+        }
+        observer?.didTap(tableView, cell: cell, at: indexPath)
+    }
+}
+
+// the mediator
+class SearchScreenVM: ViewMediator<EventSearchScreen> {
+    ...
+    ...
+    ...
+}
+
+extension SearchScreenVM: SearchScreenObserver {
+    func didTap(_ tableView: UITableView, cell: UITableViewCell, at indexPath: IndexPath) {
+        // do something
+        ...
+        ...
+        ...
+    }
+} 
+```
+
+On the example above, as long as the bonded mediator of `SearchScreen` is implement `SearchScreenObserver`, it will be implicitly cast as `SearchScreenObserver` every time `SearchScreen` call `observer`
 
 ***
 
