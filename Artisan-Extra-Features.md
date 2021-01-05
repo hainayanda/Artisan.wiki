@@ -134,17 +134,195 @@ collectionView.mediator.sections = sections
 
 ### UICollectionView and UITableView Mediator Shortcuts
 
+UITableView and UICollectionView have some shortcut to access mediator properties and method. For table:
+* `var sections: [UITableView.Section]` shortcuts of `mediator.sections`
+* `var cells: [TableCellMediator]` shortcuts of `mediator.sections.first.cells` for single section table. It will automatically create section on set.
+* `var animationSet: UITableView..AnimationSet` shortcuts of `mediator.animationSet`
+* `var reloadStrategy: CellReloadStrategy` shortcuts of `mediator.reloadStrategy`
+* `func whenDidReloadCells(then: ((Bool) -> Void)?)` shortcuts of `mediator.whenDidReloadCells(then:)`
+
+For collection:
+* `var sections: [UICollectionView.Section]` shortcuts of `mediator.sections`
+* `var cells: [CollectionCellMediator]` shortcuts of `mediator.sections.first.cells` for single section table. It will automatically create section on set.
+* `var reloadStrategy: CellReloadStrategy` shortcuts of `mediator.reloadStrategy`
+* `func whenDidReloadCells(then: ((Bool) -> Void)?)` shortcuts of `mediator.whenDidReloadCells(then:)`
+
+so instead of doing this for one sectioned table:
+
+```swift
+let sections: [UITableView.Section] = [
+    UITableView.Section(identifier: "first-section", cells: someCells)
+]
+tableView.mediator.sections = sections
+```
+
+you could just do this:
+
+```swift
+tableView.cells = someCells
+```
+
 ***
 
 ## Table and Collection Cells Builder
+
+Sometimes you have different type of cell inside your multi sectioned table or collection. It will be pain if you use append and compactMap for every different type of cell. In those case, there are Cell builder to simplified cell creation. There are two Cell builder available:
+
+* **TableCellBuilder** to build sectioned cells for `UITableView`
+* **CollectionCellBuilder** to build sectioned cells for `UICollectionView`
+
+both have same builder method: 
+* `func next<Mediator, Item>(mediatorType: Mediator.Type, fromItems items: [Item], _ builder: (inout Mediator, Item) -> Void) -> Builder`
+* `func next<Mediator, Item>(mediatorType: Mediator.Type, fromItem item: Item, _ builder: (inout Mediator, Item) -> Void) -> Builder`
+* `func next<Mediator>(mediatorType: Mediator.Type, count: Int, _ builder: (inout Mediator, Int) -> Void) -> Builder`
+
+can be used when you want to create `Cell` from the `Mediator` generic param.
+
+if you don't have mediator for the cell:
+* `func next<Cell, Item>(cellType: Cell.Type, fromItems items: [Item], _ builder: (inout Cell, Item) -> Void) -> Builder`
+* `func next<Cell, Item>(cellType: Cell.Type, fromItem item: Item, _ builder: (inout Cell, Item) -> Void) -> Builder`
+* `func next<Cell>(cellType: Cell.Type, count: Int, _ builder: (inout Cell, Int) -> Void) -> Builder`
+
+can be used when you want to create `Cell` from its `Type`
+
+if you want to put space:
+* `func nextEmptyCell(with preferedHeight: CGFloat, _ builder: ((UITableViewCell) -> Void)?) -> Builder`
+
+can be used to add empty transparent cell in UITableView
+
+* `func nextEmptyCell(with preferedSize: CGSize, _ builder: ((UICollectionViewCell) -> Void)?) -> Builder`
+
+can be used to add empty transparent cell in UICollectionView
+
+for creating section:
+* `func nextSection(_ section: Section = .init()) -> Builder`
+* `func nextSection(_ sectionId: String) -> Builder`
+
+after those method called, any cells added will be added to that section.
+
+after the creation is complete, you could call `build()`:
+* `func build() -> [Section]`
+
+Example:
+
+```swift
+var searchHistory = getSearchHistoryModels()
+var similarKeywords = getSimilarKeywordModels()
+var promotedResults = getPromotedResultModels()
+var searchResults = getSearchResultModels()
+tableView.sections = TableCellBuilder(section: UITableView.TitledSection(title: "Keyword", identifier: "history"))
+    .next(mediatorType: SimilarKeywordCellVM.self, fromItems: similarKeywords) { mediator, history in
+        mediator.keyword = history
+    }
+    .next(mediatorType: KeywordCellVM.self, fromItems: searchHistory) { mediator, history in
+        mediator.keyword = history
+    }.nextSection(UITableView.TitledSection(title: "Search Results", identifier: "results"))
+    .next(mediatorType: PromotedResultCellVM.self, fromItems: promotedResults) { mediator, item in
+        mediator.item = item
+    }
+    .next(mediatorType: ResultCellVM.self, fromItems: searchResults) { mediator, item in
+        mediator.item = item
+    }.build()
+```
+
+at above example, tableView will have 2 section which are _Keyword_ section with `SimilarKeywordCellVM` and `KeywordCellVM`, and _Search Results_ section with `PromotedResultCellVM` and `ResultCellVM`. It could be represented by pseudo hierarchal section below:
+* **Keyword** section
+> * **SimilarKeywordCellVM** cell
+> * **...**
+> * **...**
+> * **SimilarKeywordCellVM** cell
+> * **KeywordCellVM** cell
+> * **...**
+> * **...**
+> * **KeywordCellVM** cell
+* **Search Results** section
+> * **PromotedResultCellVM** cell
+> * **...**
+> * **...**
+> * **PromotedResultCellVM** cell
+> * **ResultCellVM** cell
+> * **...**
+> * **...**
+> * **ResultCellVM** cell
 
 ***
 
 ## Text Compatible
 
+`TextCompatible` is a protocol which act as a bridge for `String` and `NSAttributedString`: 
+
+```swift
+public protocol TextCompatible {
+    var text: String { get }
+    var attributedText: NSAttributedString { get }
+}
+```
+both `String` and `NSAttributedString` already implemented this. This protocol will make sure you just need one variable to assign `text` or `attributedText` to UILabel, UITextField and UITextView:
+
+* **UILabel.textCompat** can be used to assign `TextCompatible` as `UILabel` `text` or `attributedText` automatically
+* **UITextField.textCompat** can be used to assign `TextCompatible` as `UITextField` `text` or `attributedText` automatically
+* **UITextField.placeholderCompat** can be used to assign `TextCompatible` as `UITextField` `placeholder` or `attributedPlaceholder` 
+* **UITextView.textCompat** can be used to assign `TextCompatible` as `UITextView` `text` or `attributedText` automatically
+
+Example:
+```swift
+var myAttributedString: NSAttributedString = buildAttrString()
+var myPlainString: String = "plain string"
+
+// will automatically assign text with myPlainString
+label.textCompat = myPlainString
+
+// will automatically assign attributedText with myAttributedString
+label.textCompat = myAttributedString
+
+// will automatically blank the label
+label.textCompat = nil
+```
 ***
 
 ## Image Compatible
+
+ImageCompatible is the bridge between animation images and plain image.
+
+```swift
+public protocol ImageCompatible {
+    var animation: UIImageView.Animation? { get }
+    var image: UIImage? { get }
+    var isAsync: Bool { get }
+    func getAsync(_ completion: (ImageCompatible?) -> Void)
+}
+```
+
+You could implemented it in URL or any async image getter. It already implemented in UIImage, Data and UIImageView.Animation:
+
+```swift
+class Animation: Equatable {
+    public var images: [UIImage]
+    public var duration: TimeInterval
+    public var animating: Bool
+    public var repeatCount: Int
+}
+```
+
+which will be used as UIImageView animation. You could assign any `ImageCompatible` into `UIImageView.imageCompat`:
+
+```swift
+var animation: UIImageView.Animation = createAnimation()
+var plainImage: UIImage = getSomeImage()
+var someImageData: Data = getSomeImageData()
+
+// will automatically assign image with plainImage
+imageView.imageCompat = plainImage
+
+// will automatically assign image animation with animation
+imageView.imageCompat = animation
+
+// will automatically try assign image with someImageData
+imageView.imageCompat = someImageData
+
+// will automatically blank the image
+imageView.imageCompat = nil
+```
 
 ***
 
