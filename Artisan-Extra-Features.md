@@ -328,10 +328,68 @@ imageView.imageCompat = nil
 
 ## UIControl Event Closure
 
+Observing event in UIControl using closure could be done by passing event and closure in `whenDidTriggered` function:
+
+```swift
+// basic
+// triggeringView is same as someControl
+someControl.whenDidTriggered(by: .touchUpInside, then: { triggeringView in
+  // do something when touchUpInside is triggered
+})
+
+// with weak observer
+someControl.whenDidTriggered(by: .touchUpInside, observing: self, then: { observer, triggeringView in
+  // do something when touchUpInside is triggered
+})
+
+// with weak observer and directly call the observer function
+// Observer.method is the method in observer
+// the method should return Void and have UIControl as param
+someControl.whenDidTriggered(by: .touchUpInside, observing: self, thenCall: Observer.method)
+```
+
+The closure is wrapped using `EventClosure` object. This object then will be set as associated object to the `UIControl` with keys related to the event. Since its association are related to unique key, the closure will be replaced if new closure for same event is assigned. So, if multiple observer is required for that event, it’s not a recommended solution. Example:
+
+```swift
+someControl.whenDidTriggered(by: .touchUpInside, run: { triggeringView in
+  print("from first closure observer")
+})
+
+someControl.whenDidTriggered(by: .touchUpInside, run: { triggeringView in
+  print("from second closure observer")
+})
+```
+
+output:
+`from second closure observer`
+
+In the example, the first closure is replaced by the second closure, so it will not be called.
+
 ***
 
 ## UIButton Tapped Closure
 
+Same like UIControl, but it use `whenDidTapped` instead of `whenDidTriggered` and have `UIButton` parameter instead of `UIControl`:
+
+```swift
+// basic
+// triggeringButton is same as someButton
+someButton.whenDidTapped(then: { triggeringButton in
+  // do something when touchUpInside is triggered
+})
+
+// with weak observer
+someControl.whenDidTapped(observing: self, then: { observer, triggeringButton in
+  // do something when touchUpInside is triggered
+})
+
+// with weak observer and directly call the observer function
+// Observer.method is the method in observer
+// the method should return Void and have UIButton as param
+someControl.whenDidTapped(observing: self, thenCall: Observer.method)
+```
+
 ***
 
 ## Buildable
+
