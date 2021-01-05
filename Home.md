@@ -226,9 +226,9 @@ You could read about all of this features [here](https://github.com/nayanda1/Art
 ***
 
 ## Tutorial
-You could read the tutorial here
+Coming soon
 
 ***
 
 ## Reference
-You could see the reference here
+Coming soon
