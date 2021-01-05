@@ -297,7 +297,7 @@ tableView.cells = keywords.compactMap {
 }
 ```
 
-At the above example, the `tableView` will be reload the data with `KeywordCell` and will apply `KeywordCellVM` for each cell. You don't even need to provide dataSource or call `tableView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-collectionview-default-data-source).
+At the above example, the `tableView` will be reload the data with `KeywordCell` and will apply `KeywordCellVM` for each cell. You don't even need to provide dataSource or call `tableView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
 
 ### CollectionViewCell Mediator
 `TableViewCellMediator` is the base ViewMediator for UITableViewCell:
@@ -324,4 +324,4 @@ collectionView.cells = images.compactMap {
 }
 ```
 
-At the above example, the `collectionView` will be reload the data with `ImageCell` and will apply `ImageCellVM` for each cell. You don't even need to provide dataSource or call `collectionView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-collectionview-default-data-source).
+At the above example, the `collectionView` will be reload the data with `ImageCell` and will apply `ImageCellVM` for each cell. You don't even need to provide dataSource or call `collectionView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
