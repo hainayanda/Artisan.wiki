@@ -70,7 +70,7 @@ class TitledImage: UIView, Fragment {
     }
 
     func set(url: URL) {
-        (mediator as? TitledImageVM)?.set(url: url)
+        (getMediator() as? TitledImageVM)?.set(url: url)
     }
 }
 
@@ -93,7 +93,7 @@ class TitledImageVM: ViewMediator<TitledImage> {
 }
 ```
 
-At that example, `TitledImageVM` can access `TitledImage` by calling `view` and `TitledImage` can access `TitledImageVM` by call mediator. both would return nil if both is not bonded
+At that example, `TitledImageVM` can access `TitledImage` by calling `view` and `TitledImage` can access `TitledImageVM` by call `getMediator()`. both would return nil if both is not bonded
 
 Bonding could be obsolete on this occasion:
 * `View` is bond with another `ViewMediator` since `View` could only bond with one `ViewMediator`
