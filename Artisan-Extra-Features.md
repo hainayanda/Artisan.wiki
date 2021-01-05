@@ -393,3 +393,60 @@ someControl.whenDidTapped(observing: self, thenCall: Observer.method)
 
 ## Buildable
 
+Buildable is protocol which ensure object could be created by builder:
+```swift
+public protocol Buildable {
+    init()
+}
+```
+
+all UIView is already implemented Buildable. once the object is implement Buildable, you could do something like this:
+```swift
+var imageView: UIImageView = build {
+    $0.layer.cornerRadius = 8
+    $0.clipsToBounds = true
+    $0.contentMode = .scaleAspectFill
+}
+```
+
+which is equal of:
+
+```swift
+var imageView = UIImageView()
+imageView.layer.cornerRadius = 8
+imageView.clipsToBounds = true
+imageView.contentMode = .scaleAspectFill
+```
+
+or maybe something like this:
+```swift
+var titleLabel = build(UILabel.self)
+    .font(titleFont)
+    .numberOfLines(1)
+    .textAlignment(.left)
+    .textColor(.black)
+    .build()
+```
+
+which is equal of:
+```swift
+var titleLabel = UILabel()
+titleLabel.font = titleFont
+titleLabel.numberOfLines = 1
+titleLabel.textAlignment = .left
+titleLabel.textColor = .black
+```
+
+even the object that not impelement Buildable, but you should initialize manually:
+
+```swift
+var someObject = build(SomeClass())
+    .string("some")
+    .number(1)
+    .build()
+
+var someOtherObject = build(SomeClass()) {
+    $0.string = "some"
+    $0.number = 1
+}
+```
