@@ -120,6 +120,11 @@ class MyClass {
 ```
 The didSet closure at the example above will always be run at main `DispatchQueue` asynchronously.
 
+The lifecycle of `ObservableState` could be described by diagram below:
+
+![](https://github.com/nayanda1/Artisan/blob/main/ObservableState_lifecycle.png)
+
+
 ### Delaying Observer Set Call
 
 Sometimes you just want to delay some observing because if the value is coming too fast, it could be bottleneck some of your business logic like when you call API or some. You could always delaying multiple didSet by time interval:
@@ -139,6 +144,11 @@ class MyClass {
 ```
 
 At the example, if there is multiple set occurs under 1 second, it will only call didSet closure twice, at first trigger with first changes and then one second after with latest changes.
+
+The lifecycle of `ObservableState` delayed mechanism could be described by diagram below:
+
+![](https://github.com/nayanda1/Artisan/blob/main/ObservableState_delayed_lifecycle.png)
+
 
 ### Removing Observer
 
