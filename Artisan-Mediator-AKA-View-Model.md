@@ -269,11 +269,11 @@ class TitledImage: UIView, Fragment {
 
 Same like `ViewMediator`, `CellMediator` give extra features which utilized Mediator as UI Data for Cell reused. It have extra useful property which is **var cellIdentifier: AnyHashable** which could be used when doing reload to determine that the Cell need to be inserted, removed or refreshed. default value of `cellIdentifier` is random string
 
-### TableViewCell Mediator
-`TableViewCellMediator` is the base ViewMediator for UITableViewCell:
+### TableCell Mediator
+`TableCellMediator` is the base ViewMediator for UITableViewCell:
 
 ```swift
-class KeywordCellVM: TableViewCellMediator<KeywordCell> {
+class KeywordCellVM: TableCellMediator<KeywordCell> {
     @ViewState var keyword: String?
     override func bonding(with view: KeywordCell) {
         super.bonding(with: view)
@@ -286,7 +286,7 @@ class KeywordCellVM: TableViewCellMediator<KeywordCell> {
 }
 ```
 
-Since the `TableViewCellMediator` have generic `UITableViewCell` parameter, it could be auto registered for `UITableView` and could be reused automatically for the same `UITableViewCell`. All you need to do is assign the mediators into `UITableView`:
+Since the `TableCellMediator` have generic `UITableViewCell` parameter, it could be auto registered for `UITableView` and could be reused automatically for the same `UITableViewCell`. All you need to do is assign the mediators into `UITableView`:
 
 ```swift
 var keywords: [String] = ["some", "other", "keyword"]
@@ -299,11 +299,11 @@ tableView.cells = keywords.compactMap {
 
 At the above example, the `tableView` will be reload the data with `KeywordCell` and will apply `KeywordCellVM` for each cell. You don't even need to provide dataSource or call `tableView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
 
-### CollectionViewCell Mediator
+### CollectionCell Mediator
 `TableViewCellMediator` is the base ViewMediator for UITableViewCell:
 
 ```swift
-class ImageCellVM: CollectionViewCellMediator<ImageCell> {
+class ImageCellVM: CollectionCellMediator<ImageCell> {
     @ViewState var image: UIImage?
     override func bonding(with view: ImageCell) {
         super.bonding(with: view)
@@ -312,7 +312,7 @@ class ImageCellVM: CollectionViewCellMediator<ImageCell> {
 }
 ```
 
-Since the `CollectionViewCellMediator` have generic `UICollectionViewCell` parameter, it could be auto registered for `UICollectionView` and could be reused automatically for the same `UICollectionViewCell`. All you need to do is assign the mediators into `UICollectionView`:
+Since the `CollectionCellMediator` have generic `UICollectionViewCell` parameter, it could be auto registered for `UICollectionView` and could be reused automatically for the same `UICollectionViewCell`. All you need to do is assign the mediators into `UICollectionView`:
 
 ```swift
 var images: [UIImage] = getSomeImages()
