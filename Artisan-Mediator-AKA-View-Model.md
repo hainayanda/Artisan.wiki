@@ -55,6 +55,10 @@ The `ViewState` will know that `bonding(with:)` is called from `apply(from:)`, `
 * `func mediatorWillMapped(from view: View)` which will be called if `map(to:)` is called before `bonding(with:)` is called
 * `func mediatorDidMapped(from view: View)` which will be called if `map(to:)` is called after `bonding(with:)` is called
 
+The lifecycle could be described by diagram below:
+
+![](https://github.com/nayanda1/Artisan/blob/main/ViewMediator_lifecycle.png)
+
 Once the `View` is bond with `ViewMediator` you could get the `View` from `ViewMediator` by calling `view` or get mediator from `View` by calling `mediator`:
 
 ```swift
@@ -270,7 +274,7 @@ class TitledImage: UIView, Fragment {
 
 ## Cell Mediator
 
-Same like `ViewMediator`, `CellMediator` give extra features which utilized Mediator as UI Data for Cell reused. It have extra useful property which is **var cellIdentifier: AnyHashable** which could be used when doing reload to determine that the Cell need to be inserted, removed or refreshed. default value of `cellIdentifier` is random string
+Same like `ViewMediator`, `CellMediator` give extra features which utilized Mediator as UI Data for Cell reused. It have extra useful property which is **var cellIdentifier: AnyHashable** which could be used when doing reload to determine that the Cell need to be inserted, removed or refreshed. default value of `cellIdentifier` is random string. `CellMediator` will always use apply instead of map if automatically bonded with cell.
 
 ### TableCell Mediator
 `TableCellMediator` is the base ViewMediator for UITableViewCell:
