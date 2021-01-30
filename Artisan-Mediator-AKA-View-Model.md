@@ -41,6 +41,7 @@ class TitledImageVM: ViewMediator<TitledImage> {
     @ViewState var title: String?
     
     override func bonding(with view: TitledImage) {
+        super.bonding(with: view)
         $image.bonding(with: view.imageView, \.image)
         $title.bonding(with: view.titleLabel, \.text)
     }
