@@ -2,7 +2,7 @@
 
 This wiki is divided into 5 part:
 * **[Introduction](https://github.com/nayanda1/Artisan/wiki#introduction)**
-* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan---wiki-page)** - [_repo page_](https://github.com/nayanda1/Draftsman)
 * **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
 * **[Artisan Fragment](https://github.com/nayanda1/Artisan/wiki#artisan-fragment---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Fragment)
 * **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
@@ -26,7 +26,7 @@ Some features which Artisan provide is:
 ***
 
 ## Artisan Plan - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
-Artisan Plan is Artisan way to build a `NSLayoutConstraints`. 
+Artisan Plan is Artisan way to build a `NSLayoutConstraints`. Its powered by [Draftsman](https://github.com/nayanda1/Draftsman)
 
 Instead of doing this:
 
@@ -62,7 +62,7 @@ planContent { plan in
 }
 ```
 
-you could read more about Artisan Plan mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+you could read more about Artisan Plan mechanism at [Draftsman](https://github.com/nayanda1/Draftsman)
 
 ***
 
