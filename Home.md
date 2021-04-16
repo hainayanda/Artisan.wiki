@@ -24,7 +24,7 @@ Some features which Artisan provide is:
 
 ***
 
-## Artisan Plan - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
+## Artisan Plan - [_repo page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
 Artisan Plan is Artisan way to build a `NSLayoutConstraints`. Its powered by [Draftsman](https://github.com/nayanda1/Draftsman)
 
 Instead of doing this:
@@ -61,7 +61,7 @@ planContent { plan in
 }
 ```
 
-you could read more about Artisan Plan mechanism at [Draftsman](https://github.com/nayanda1/Draftsman)
+you could read more about Draftsman [here](https://github.com/nayanda1/Draftsman)
 
 ***
 
