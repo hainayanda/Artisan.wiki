@@ -3,7 +3,7 @@
 This wiki is divided into 5 part:
 * **[Introduction](https://github.com/nayanda1/Artisan/wiki#introduction)**
 * **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan---wiki-page)** - [_repo page_](https://github.com/nayanda1/Draftsman)
-* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
+* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding---wiki-page)** - [_repo page_](https://github.com/nayanda1/Pharos)
 * **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
 * **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 * **[Tutorial](https://github.com/nayanda1/Artisan/wiki#tutorial)**
@@ -65,8 +65,9 @@ you could read more about Artisan Plan mechanism at [Draftsman](https://github.c
 
 ***
 
-## Artisan Bonding - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
-Artisan Bonding is UI data binding mechanism that Artisan have. Lets say you have `UISearchBar` and want to bind the search phrase into `String` variable named `searchPhrase`:
+## Artisan Bonding - [_repo page_](https://github.com/nayanda1/Pharos)
+Artisan Bonding is UI data binding mechanism that Artisan have. Its powered by [Pharos](https://github.com/nayanda1/Pharos)
+Lets say you have `UISearchBar` and want to bind the search phrase into `String` variable named `searchPhrase`:
 
 ```swift
 class MyViewController: UIViewController {
@@ -86,10 +87,10 @@ You could do this to make your `searchPhrase` always changing according to the `
 class MyViewController: UIViewController {
     lazy var searchBar: UISearchBar = .init()
 
-    @ViewState var searchPhrase: String?
+    @Observable var searchPhrase: String?
     
     func bindSearchPhrase() {
-        $searchPhrase.bonding(with: searchBar, \.text)
+        $searchPhrase.bonding(with: .relay(of: searchBar, \.text))
     }
 
     ...
@@ -107,20 +108,11 @@ class MyViewController: UIViewController {
     @ViewState var searchPhrase: String?
     
     func bindSearchPhrase() {
-        $searchPhrase.bonding(with: searchBar, \.text)
-            .observe(observer: self)
-            .didSet(thenCall: MyViewController.search(for:))
+        $searchPhrase.bonding(with: .relay(of: searchBar, \.text))
+            .whenDidSet(invoke: self, method: MyViewController.search(for:))
     }
     
     func searchPhraseDidChange(_ changes: Changes<String?>) {
-        switch event.trigger {
-            case .bond:
-                print("from view")
-            case .state:
-                print("from state")
-            case .invoked:
-                print("invoked manually")
-        }
         print(changes.old ?? "nil")
         print(changes.new ?? "nil")
     }
@@ -130,7 +122,7 @@ class MyViewController: UIViewController {
 }
 ```
 
-you could read more about Artisan Bonding mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Bonding)
+you could read more about Pharos [here](https://github.com/nayanda1/Pharos)
 
 ***
 
