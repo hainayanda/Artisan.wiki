@@ -105,7 +105,7 @@ You can even observe the change and run something for every change:
 class MyViewController: UIViewController {
     lazy var searchBar: UISearchBar = .init()
 
-    @ViewState var searchPhrase: String?
+    @Observable var searchPhrase: String?
     
     func bindSearchPhrase() {
         $searchPhrase.bonding(with: .relay(of: searchBar, \.text))
@@ -136,12 +136,11 @@ Mediator have method that will be called every time this View Model bonded with 
 
 ```swift
 class MyFragmentVM: ViewMediator<MyFragment> {
-    @ViewState var image: UIImage?
-    @ViewState var titleText: String?
-    @ViewState var subTitleText: String?
+    @Observable var image: UIImage?
+    @Observable var titleText: String?
+    @Observable var subTitleText: String?
     
     override func bonding(with view: MyFragment) {
-        super.bonding(with: view)
         $image.bonding(with: view.image, \.image)
         $titleText.bonding(with: view.title, \.text)
         $subTitleText.bonding(with: view.subTitle, \.text)
