@@ -2,8 +2,8 @@
 
 This wiki is divided into 5 part:
 * **[Introduction](https://github.com/nayanda1/Artisan/wiki#introduction)**
-* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan---wiki-page)** - [_repo page_](https://github.com/nayanda1/Draftsman)
-* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding---wiki-page)** - [_repo page_](https://github.com/nayanda1/Pharos)
+* **[Artisan Plan](https://github.com/nayanda1/Artisan/wiki#artisan-plan---repo-page)** - [_repo page_](https://github.com/nayanda1/Draftsman)
+* **[Artisan Bonding](https://github.com/nayanda1/Artisan/wiki#artisan-bonding---repo-page)** - [_repo page_](https://github.com/nayanda1/Pharos)
 * **[Artisan Mediator AKA ViewModel](https://github.com/nayanda1/Artisan/wiki#artisan-mediator-aka-viewmodel---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
 * **[Artisan Extra Features](https://github.com/nayanda1/Artisan/wiki#artisan-extra-features---wiki-page)** - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 * **[Tutorial](https://github.com/nayanda1/Artisan/wiki#tutorial)**
