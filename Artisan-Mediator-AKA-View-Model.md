@@ -25,41 +25,36 @@ the View generic parameter could be assign with any `NSObject` but it better be 
 
 ### Mediator Bonding
 
-`ViewMediator` can be bond with `View` by using `apply(to:)` and `map(from:)` methods:
-* `apply(from:)` will assign the current value from UI Data to ViewState during bonding
-* `map(to:)` will assign the current value from ViewState to UI Data during bonding
+`ViewMediator` can be bond with `View` by using `bond(with:)` and `apply(to:)` methods:
+* `bond(with:)` will remove old `View` bonding and call `bonding(with:)` method
+* `apply(to:)` will call `bond(with:)`, and then will invoke all [Observable properties](https://github.com/nayanda1/Pharos) with current value
 
-both of those method will eventually call this method:
+As you notice, both of those method will eventually call this method:
 
 **func bonding(with view: View)**
 
-which where the ViewState and View UI Data bonded.
+which where the [Observable properties](https://github.com/nayanda1/Pharos) and View UI Data bonded.
 
 ```swift
 class TitledImageVM: ViewMediator<TitledImage> {
-    @ViewState var image: UIImage?
-    @ViewState var title: String?
+    @Observable var image: UIImage?
+    @Observable var title: String?
     
     override func bonding(with view: TitledImage) {
-        super.bonding(with: view)
-        $image.bonding(with: view.imageView, \.image)
-        $title.bonding(with: view.titleLabel, \.text)
+        $image.bonding(with: .relay(of: view.imageView, \.image))
+        $title.bonding(with: .relay(view.titleLabel, \.text))
     }
 }
 ```
 
-The `ViewState` will know that `bonding(with:)` is called from `apply(from:)`, `map(to:)` or directly. You could also override this method:
+You could also override this method:
 * `func didInit()` which will be called after `init()`
-* `func willApplying(_ view: View)` which will be called if `apply(from:)` is called before `bonding(with:)` is called
-* `func didApplying(_ view: View)` which will be called if `apply(from:)` is called after `bonding(with:)` is called
-* `func mediatorWillMapped(from view: View)` which will be called if `map(to:)` is called before `bonding(with:)` is called
-* `func mediatorDidMapped(from view: View)` which will be called if `map(to:)` is called after `bonding(with:)` is called
+* `func willBonded(with view: View)` which will be called before `bonding(with:)` is called
+* `func didBonded(with view: View)` which will be called after `bonding(with:)` is called
+* `func willApplying(_ view: View)` which will be called before [Observable properties](https://github.com/nayanda1/Pharos) is invoked with current value
+* `func didApplying(_ view: View)` which will be called after [Observable properties](https://github.com/nayanda1/Pharos) is invoked with current value
 
-The lifecycle could be described by diagram below:
-
-![](https://github.com/nayanda1/Artisan/blob/main/ViewMediator_lifecycle.png)
-
-Once the `View` is bond with `ViewMediator` you could get the `View` from `ViewMediator` by calling `view` or get mediator from `View` by calling `mediator`:
+Once the `View` is bond with `ViewMediator` you could get the `View` from `ViewMediator` by calling `bondedView` or get mediator from `View` by calling `mediator`:
 
 ```swift
 class TitledImage: UIView, Fragment {
@@ -80,20 +75,19 @@ class TitledImage: UIView, Fragment {
 }
 
 class TitledImageVM: ViewMediator<TitledImage> {
-    @ViewState var image: UIImage?
-    @ViewState var title: String?
+    @Observable var image: UIImage?
+    @Observable var title: String?
 
     var imageService: ImageService = .default
     
     override func bonding(with view: TitledImage) {
-        super.bonding(with: view)
         $image.bonding(with: view.imageView, \.image)
         $title.bonding(with: view.titleLabel, \.text)
     }
 
     func set(url: URL) {
         imageService(get: url) { [weak self] image in
-            self?.view?.imageView.image = image
+            self?.bondedView?.imageView.image = image
         }
     }
 }
@@ -107,8 +101,7 @@ Bonding could be obsolete on this occasion:
 * mediator is deinitialised by ARC
 
 In those case, you could override this method to do something when that happened:
-* `func willLoosingBond(with view: View?)` which will be called if mediator will be loosing bond with `View`
-* `func didLoosingBond(with view: View?)` which will be called after mediator loosing bond with `View`
+* `func bondDidRemoved()`
 
 ### UIViewController Mediator
 
@@ -126,14 +119,11 @@ class SearchScreenVM: ViewMediator<SearchScreen> {
     ...
     ...
 
-    @ViewState var searchPhrase: String?
+    @Observable var searchPhrase: String?
     
     override func bonding(with view: EventSearchScreen) {
-        super.bonding(with: view)
-        $searchPhrase.bonding(with: view.searchBar, \.text)
-            .observe(observer: self)
-            .delayMultipleSetTrigger(by: .fastest)
-            .didSet(thenCall: EventSearchScreenVM.search(for:))
+        $searchPhrase.bonding(with: .relay(of: view.searchBar, \.text))
+            .whenDidSet(invoke: self, method: EventSearchScreenVM.search(for:))
     }
 
     ...
@@ -142,7 +132,7 @@ class SearchScreenVM: ViewMediator<SearchScreen> {
 }
 ```
 
-Just do apply (or map) when you want to show the `UIViewController`
+Just do apply (or bond) when you want to show the `UIViewController`
 
 ```swift
 func routeToSearch(from origin: UIViewController) {
@@ -152,6 +142,8 @@ func routeToSearch(from origin: UIViewController) {
     origin.present(screen, animated: true, completion: nil)
 }
 ```
+
+The mediator will only invoke observables with current value only when view already loaded
 
 ### UIView Mediator
 
@@ -165,13 +157,12 @@ class TitledImage: UIView, Fragment {
 }
 
 class TitledImageVM: ViewMediator<TitledImage> {
-    @ViewState var image: UIImage?
-    @ViewState var title: String?
+    @Observable var image: UIImage?
+    @Observable var title: String?
     
     override func bonding(with view: TitledImage) {
-        super.bonding(with: view)
-        $image.bonding(with: view.imageView, \.image)
-        $title.bonding(with: view.titleLabel, \.text)
+        $image.bonding(with: .relay(of: view.imageView, \.image))
+        $title.bonding(with: .relay(of: view.titleLabel, \.text))
     }
 
     ...
@@ -187,6 +178,8 @@ let view = TitledImage()
 let mediator = TitledImageVM()
 mediator.apply(to: screen)
 ```
+
+The mediator will only invoke observables with current value only when view already inside superview
 
 ### ObservableView
 
@@ -242,34 +235,6 @@ extension SearchScreenVM: SearchScreenObserver {
 
 On the example above, as long as the bonded mediator of `SearchScreen` is implement `SearchScreenObserver`, it will be implicitly cast as `SearchScreenObserver` every time `SearchScreen` call `observer`
 
-### After Planning Routine
-
-All `UIView` and `UIViewController` are implement PlanCompatible:
-
-```swift
-public protocol PlanCompatible {
-    var afterPlanningRoutine: AfterPlanningRoutine { get }
-}
-```
-
-where `afterPlanningRoutine` is enumeration that will determine what should `View` do after doing any planning with bonded `ViewMediator`:
-* **autoApply** which will call mediator's `apply(to:)` method after every planning if already bonded
-* **autoMapped** which will call mediator's `map(from:)` method after every planning if already bonded
-* **none** which will do nothing after every planning
-
-the default value of `afterPlanningRoutine` is `autoApply` for `UIViewController` and `none` for `UIView`. You could override that variable to change the behavior: 
-
-```swift
-class TitledImage: UIView, Fragment {
-
-    override var afterPlanningRoutine: AfterPlanningRoutine { .autoApply }
-
-    ...
-    ...
-    ...
-}
-```
-
 ***
 
 ## Cell Mediator
@@ -281,13 +246,12 @@ Same like `ViewMediator`, `CellMediator` give extra features which utilized Medi
 
 ```swift
 class KeywordCellVM: TableCellMediator<KeywordCell> {
-    @ViewState var keyword: String?
+    @Observable var keyword: String?
+
     override func bonding(with view: KeywordCell) {
-        super.bonding(with: view)
-        $keyword.bonding(with: view.keywordLabel, \.text)
-            .observe(observer: self)
-            .didSet(then: { observer, changes in
-                observer.cellIdentifier = changes.new ?? .randomString()
+        $keyword.bonding(with: .relay(of: view.keywordLabel, \.text))
+            .whenDidSet { [weak self] changes in
+                self?.distinctIdentifier = changes.new ?? UUID().uuidString
             }
     }
 }
@@ -311,10 +275,9 @@ At the above example, the `tableView` will be reload the data with `KeywordCell`
 
 ```swift
 class ImageCellVM: CollectionCellMediator<ImageCell> {
-    @ViewState var image: UIImage?
+    @Observable var image: UIImage?
     override func bonding(with view: ImageCell) {
-        super.bonding(with: view)
-        $image.bonding(with: view.imageView, \.text)
+        $image.bonding(with: .relay(of: view.imageView, \.text))
     }
 }
 ```
