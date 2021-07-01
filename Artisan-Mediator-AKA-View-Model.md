@@ -21,7 +21,7 @@ This page is divided into 2 section which all have subsections:
 
 **open class ViewMediator<View: NSObject>: NSObject, BondableMediator**
 
-the View generic parameter could be assign with any `NSObject` but it better be assigned with `Fragment` or `UIViewController` to get most of its feature. It designed to be where the two way binding and all business logic happen.
+the View generic parameter could be assigned with any `NSObject` but it better be assigned with `Fragment` or `UIViewController` to get most of its feature. It is designed to be where the two-way binding and all business logic happen.
 
 ### Mediator Bonding
 
@@ -29,11 +29,11 @@ the View generic parameter could be assign with any `NSObject` but it better be 
 * `bond(with:)` will remove old `View` bonding and call `bonding(with:)` method
 * `apply(to:)` will call `bond(with:)`, and then will invoke all [Observable properties](https://github.com/nayanda1/Pharos) with current value
 
-As you notice, both of those method will eventually call this method:
+As you notice, both of those methods will eventually call this method:
 
 **func bonding(with view: View)**
 
-which where the [Observable properties](https://github.com/nayanda1/Pharos) and View UI Data bonded.
+which were the [Observable properties](https://github.com/nayanda1/Pharos) and View UI Data bonded.
 
 ```swift
 class TitledImageVM: ViewMediator<TitledImage> {
@@ -98,9 +98,9 @@ At that example, `TitledImageVM` can access `TitledImage` by calling `view` and 
 Bonding could be obsolete on this occasion:
 * `View` is bond with another `ViewMediator` since `View` could only bond with one `ViewMediator`
 * `removeBond()` is called from mediator
-* mediator is deinitialised by ARC
+* mediator is deinitialized by ARC
 
-In those case, you could override this method to do something when that happened:
+In those cases, you could override this method to do something when that happened:
 * `func bondDidRemoved()`
 
 ### UIViewController Mediator
@@ -143,7 +143,7 @@ func routeToSearch(from origin: UIViewController) {
 }
 ```
 
-The mediator will only invoke observables with current value only when view already loaded
+The mediator will only invoke observables with current value only when the view already loaded
 
 ### UIView Mediator
 
@@ -179,7 +179,7 @@ let mediator = TitledImageVM()
 mediator.apply(to: screen)
 ```
 
-The mediator will only invoke observables with current value only when view already inside superview
+The mediator will only invoke observables with current value only when the view already inside superview
 
 ### ObservableView
 
@@ -233,13 +233,13 @@ extension SearchScreenVM: SearchScreenObserver {
 } 
 ```
 
-On the example above, as long as the bonded mediator of `SearchScreen` is implement `SearchScreenObserver`, it will be implicitly cast as `SearchScreenObserver` every time `SearchScreen` call `observer`
+On the example above, as long as the bonded mediator of `SearchScreen` is implementing `SearchScreenObserver`, it will be implicitly cast as `SearchScreenObserver` every time `SearchScreen` calls `observer`
 
 ***
 
 ## Cell Mediator
 
-Same like `ViewMediator`, `CellMediator` give extra features which utilized Mediator as UI Data for Cell reused. It have extra useful property which is **var cellIdentifier: AnyHashable** which could be used when doing reload to determine that the Cell need to be inserted, removed or refreshed. default value of `cellIdentifier` is random string. `CellMediator` will always use apply instead of map if automatically bonded with cell.
+Same like `ViewMediator`, `CellMediator` gives extra features which utilized Mediator as UI Data for Cell reused. It has an extra useful property which is **var cellIdentifier: AnyHashable** which could be used when doing reload to determine that the Cell needs to be inserted, removed, or refreshed. the default value of `cellIdentifier` is a random string. `CellMediator` will always use apply instead of the map if automatically bonded with cell.
 
 ### TableCell Mediator
 `TableCellMediator` is the base ViewMediator for UITableViewCell:
@@ -268,7 +268,7 @@ tableView.cells = keywords.compactMap {
 }
 ```
 
-At the above example, the `tableView` will be reload the data with `KeywordCell` and will apply `KeywordCellVM` for each cell. You don't even need to provide dataSource or call `tableView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
+In the above example, the `tableView` will reload the data with `KeywordCell` and will apply `KeywordCellVM` for each cell. You don't even need to provide dataSource or call `tableView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
 
 ### CollectionCell Mediator
 `TableViewCellMediator` is the base ViewMediator for UITableViewCell:
@@ -294,4 +294,4 @@ collectionView.cells = images.compactMap {
 }
 ```
 
-At the above example, the `collectionView` will be reload the data with `ImageCell` and will apply `ImageCellVM` for each cell. You don't even need to provide dataSource or call `collectionView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
+In the above example, the `collectionView` will reload the data with `ImageCell` and will apply `ImageCellVM` for each cell. You don't even need to provide dataSource or call `collectionView.reloadData()`. You could read more about this mechanism [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features#uitableview-and-uicollectionview-default-data-source).
