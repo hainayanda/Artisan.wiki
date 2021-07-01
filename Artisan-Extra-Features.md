@@ -15,7 +15,7 @@ Artisan have many extra features which are:
 
 ## UITableView and UICollectionView default Data Source
 
-`UITableView` and `UICollectionView` have default mediator which act as `dataSource` for them. You could access to those mediator like by call `mediator` which will return `UITableView.Mediator` for `UITableView` and `UICollectionView.Mediator` for `UICollectionView`.
+`UITableView` and `UICollectionView` have default mediator which acts as `dataSource` for them. You could access to those mediator like by call `mediator` which will return `UITableView.Mediator` for `UITableView` and `UICollectionView.Mediator` for `UICollectionView`.
 
 ### UITableView Mediator
 
@@ -40,7 +40,7 @@ open class Section: Distinctable, Equatable {
 }
 ```
 
-It contains array of `TableCellMediator` which will be used as cell view model and cell generator in that section. The distinctIdentifier will be used every time tableView is reload to check is the section is new, removed, or just need reload. `index` will be used as `func sectionIndexTitles(for tableView: UITableView) -> [String]?` dataSource implementation. You could leave the index nil if you don't want to show index at the table.
+It contains an array of `TableCellMediator` which will be used as a cell view model and cell generator in that section. The distinctIdentifier will be used every time tableView is reload to check is the section is new, removed, or just need reload. `index` will be used as `func sectionIndexTitles(for tableView: UITableView) -> [String]?` DataSource implementation. You could leave the index nil if you don't want to show the index at the table.
 There are 2 types of Section:
 * `UITableView.Section` which have nothing other than section distinctIdentifier and its content.
 * `UITableView.TitledSection` which is titled section
@@ -64,14 +64,14 @@ It will be used every reload as its animation set. the default value are:
 * for `insertSectionAnimation` is **`.top`**
 * for `deleteSectionAnimation` is **`.top`**
 
-`CellReloadStrategy` is enumeration which will determined what kind of reload will be used:
+`CellReloadStrategy` is an enumeration that will determine what kind of reload will be used:
 * **reloadAll** which means, every time the sections need reload, it will just do `reloadData()`
-* **reloadArrangementDifference** which means the table will check new, removed and moved cells or sections and do the updates according to that
+* **reloadArrangementDifference** which means the table will check new, removed, and moved cells or sections and do the updates according to that
 * **reloadArrangementDifferenceAndRefresh** same like **reloadArrangementDifference**, but it will do reload too for the cell which not removed
 
 The default value is `reloadArrangementDifference`
 
-The mediator will use cell distinctIdentifier to check wether the cell is new, removed ore moved. It will use Section distinctIdentifier for the same purpose. So it will be better if you give those distinctIdentifier something unique.
+The mediator will use a cell's distinctIdentifier to check whether the cell is new, removed, or moved. It will use Section distinctIdentifier for the same purpose. So it will be better if you give that distinctIdentifier something unique.
 
 `func whenDidReloadCells(then: ((Bool) -> Void)?)` could be used to assign closure that will be run after every reload. `Bool` value will be false if the reload is fail.
 
@@ -109,12 +109,12 @@ open class Section: Distinctable, Equatable {
 }
 ```
 
-It contains array of `CollectionCellMediator` which will be used as cell view model and cell generator in that section. The distinctIdentifier will be used every time collectionView is reload to check is the section is new, removed, or just need reload.
-There are 2 types of Section:
+It contains an array of `CollectionCellMediator` which will be used as cell view model and cell generator in that section. The distinctIdentifier will be used every time collectionView is reloading to check if the section is new, removed, or just needs to reload.
+There are 2 types of Sections:
 * `UICollectionView.Section` which have nothing other than section distinctIdentifier and its content.
 * `UICollectionView.SupplementedSection` which section with optional header and footer which both is `CollectionCellMediator`
 
-`CellReloadStrategy` is the same with the one in the `UITableView.Mediator`. The default value is `reloadArrangementDifference`
+`CellReloadStrategy` is the same as the one in the `UITableView.Mediator`. The default value is `reloadArrangementDifference`
 
 `func whenDidReloadCells(then: ((Bool) -> Void)?)` is the same with the one in the `UITableView.Mediator`
 
@@ -166,7 +166,7 @@ tableView.cells = someCells
 
 ## Table and Collection Cells Builder
 
-Sometimes you have different type of cell inside your multi sectioned table or collection. It will be pain if you use append and compactMap for every different type of cell. In those case, there are Cell builder to simplified cell creation. There are two Cell builder available:
+Sometimes you have different types of cells inside your multi-sectioned table or collection. It will be a pain if you use append and compactMap for every different type of cell. In those cases, there is a Cell builder to simplified cell creation. There are two Cell builders available:
 
 * **TableCellBuilder** to build sectioned cells for `UITableView`
 * **CollectionCellBuilder** to build sectioned cells for `UICollectionView`
@@ -188,17 +188,17 @@ can be used when you want to create `Cell` from its `Type`
 if you want to put space:
 * `func nextEmptyCell(with preferedHeight: CGFloat, _ builder: ((UITableViewCell) -> Void)?) -> Builder`
 
-can be used to add empty transparent cell in UITableView
+can be used to add empty transparent cells in UITableView
 
 * `func nextEmptyCell(with preferedSize: CGSize, _ builder: ((UICollectionViewCell) -> Void)?) -> Builder`
 
-can be used to add empty transparent cell in UICollectionView
+can be used to add empty transparent cells in UICollectionView
 
 for creating section:
 * `func nextSection(_ section: Section = .init()) -> Builder`
 * `func nextSection(_ sectionId: String) -> Builder`
 
-after those method called, any cells added will be added to that section.
+after those methods are called, any cells added will be added to that section.
 
 after the creation is complete, you could call `build()`:
 * `func build() -> [Section]`
@@ -262,7 +262,7 @@ someControl.whenDidTriggered(by: .touchUpInside, do: { triggeringView in
 someControl.whenDidTriggered(by: .touchUpInside, invoke: self, method: MySelf.method)
 ```
 
-The closure is wrapped using `UIControlClosure` object. This object then will be set as associated object to the `UIControl` with keys related to the event. Since its association are related to unique key, the closure will be replaced if new closure for same event is assigned. So, if multiple observer is required for that event, it’s not a recommended solution. Example:
+The closure is wrapped using `UIControlClosure` object. This object then will be set as an associated object to the `UIControl` with keys related to the event. Since its association is related to a unique key, the closure will be replaced if new closure for the same event is assigned. So, if multiple observers is required for that event, it’s not a recommended solution. Example:
 
 ```swift
 someControl.whenDidTriggered(by: .touchUpInside, do: { triggeringView in
@@ -279,7 +279,7 @@ output:
 
 In the example, the first closure is replaced by the second closure, so it will not be called.
 
-But on the other hand, if you passed object method, it will use combination of object, and event as identifier, so if you add two listener with different object, both will be notified
+But on the other hand, if you passed the object method, it will use a combination of objects, and events as the identifier, so if you add two listeners with different objects, both will be notified
 
 ***
 
@@ -294,8 +294,8 @@ someButton.whenDidTapped(do: { triggeringButton in
   // do something when touchUpInside is triggered
 })
 
-// with weak observer and directly call the observer function
-// Observer.method is the method in observer
+// with a weak observer and directly call the observer function
+// Observer.method is the method in the observer
 // the method should return Void and have UIButton as param
 someControl.whenDidTapped(invoke: self, method: Observer.method)
 ```
@@ -304,7 +304,7 @@ someControl.whenDidTapped(invoke: self, method: Observer.method)
 
 ## Buildable
 
-Buildable is protocol which ensure object could be created by builder:
+Buildable is a protocol which ensures object could be created by the builder:
 ```swift
 public protocol Buildable {
     init()
