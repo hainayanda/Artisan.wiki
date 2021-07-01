@@ -10,14 +10,14 @@ This wiki is divided into 5 part:
 * **[Reference](https://github.com/nayanda1/Artisan/wiki#reference)**
 
 ## Introduction
-Artisan is created as a complement of `UIKit` so it could be used with more modern approach. 
+Artisan is created as a complement of `UIKit` so it could be used with a more modern approach. 
 
-Some problems which Artisan try to eliminate is:
+Some problems which Artisan try to eliminate are:
 * many of Storyboard problem
 * UI change difficulties with XIB and Storyboard
 * debug difficulties with XIB and Storyboard
 
-Some features which Artisan provide is:
+Some features which Artisan provide are:
 * DSL UI layouting
 * UI data binding
 * base framework for MVVM architecture
@@ -25,7 +25,7 @@ Some features which Artisan provide is:
 ***
 
 ## Artisan Plan - [_repo page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Plan)
-Artisan Plan is Artisan way to build a `NSLayoutConstraints`. Its powered by [Draftsman](https://github.com/nayanda1/Draftsman)
+Artisan Plan is Artisan way to build a `NSLayoutConstraints`. It's powered by [Draftsman](https://github.com/nayanda1/Draftsman)
 
 Instead of doing this:
 
@@ -127,12 +127,12 @@ you could read more about Pharos [here](https://github.com/nayanda1/Pharos)
 ***
 
 ## Artisan Mediator AKA ViewModel - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
-Artisan Mediator is the base for View Model in MVVM Architecture that Artisan have. There are basically three type of abstract Mediator that you could use:
+Artisan Mediator is the base for View Model in MVVM Architecture that Artisan has. There is three types of abstract Mediator that you could use:
 * ViewMediator<View>
 * CollectionViewCellMediator<Cell>
 * TableViewCellMediator<Cell>
 
-Mediator have method that will be called every time this View Model bonded with any View. the method is `func bonding(with view: View)`. You could do Artisan Bond here, or anything every time View is bonded with this View Model:
+Mediator has a method that will be called every time this View Model bonded with any View. the method is `func bonding(with view: View)`. You could do Artisan Bond here, or anything every time View is bonded with this View Model:
 
 ```swift
 class MyFragmentVM: ViewMediator<MyFragment> {
@@ -148,21 +148,21 @@ class MyFragmentVM: ViewMediator<MyFragment> {
 }
 ```
 
-`ViewMediator` generic `View` could be matched with any `NSObject`, but it's better to matched it with any type of `UIViewController` or `UIView` which extends `Fragment`.
-`CollectionViewCellMediator` generic `Cell` could be matched with any `UICollectionViewCell`, but it's better to matched it with `CollectionFragmentCell` which will give you more feature instead of using basic `UICollectionViewCell`.
-`TableViewCellMediator` generic `Cell` could be matched with any `UITableViewCell`, but it's better to matched it with `TableFragmentCell` which will give you more feature instead of using basic `UITableViewCell`.
+`ViewMediator` generic `View` could be matched with any `NSObject`, but it's better to match it with any type of `UIViewController` or `UIView` which extends `Fragment`.
+`CollectionViewCellMediator` generic `Cell` could be matched with any `UICollectionViewCell`, but it's better to match it with `CollectionFragmentCell` which will give you more features instead of using basic `UICollectionViewCell`.
+`TableViewCellMediator` generic `Cell` could be matched with any `UITableViewCell`, but it's better to match it with `TableFragmentCell` which will give you more features instead of using basic `UITableViewCell`.
 you could read more about Artisan Mediator [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Mediator-AKA-View-Model)
 
 ***
 
 ## Artisan Extra Features - [_wiki page_](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
-Artisan have extra features which some are:
+Artisan has extra features which are:
 - UICollectionView default data source manager
 - UITableView default data source manager
 - Many UIKit extensions
 - And more
 
-You could read about all of this features [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
+You could read about all of these features [here](https://github.com/nayanda1/Artisan/wiki/Artisan-Extra-Features)
 
 ***
 
