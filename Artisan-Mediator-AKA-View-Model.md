@@ -60,11 +60,12 @@ Once the `View` is bond with `ViewMediator` you could get the `View` from `ViewM
 class TitledImage: UIView, Fragment {
     lazy var imageView: UIImageView = .init()
     lazy var titleLabel: UILabel = .init()
-    
-    override func planContent(_ plan: InsertablePlan) {
-        plan.fit(imageView)
+
+    @LayoutPlan
+    var viewPlan: ViewPlan {
+        imageView.plan
             .at(.fullTop, .equalTo(8), to: .parent)
-        plan.fit(titleLabel)
+        titleLabel.plan
             .at(.bottomOf(banner), .equalTo(8))
             .at(.fullBottom, .equalTo(8), to: .parent)
     }
@@ -81,8 +82,8 @@ class TitledImageVM: ViewMediator<TitledImage> {
     var imageService: ImageService = .default
     
     override func bonding(with view: TitledImage) {
-        $image.bonding(with: view.imageView, \.image)
-        $title.bonding(with: view.titleLabel, \.text)
+        $image.relayValue(to: view.imageView.bearerRelays.image)
+        $title.relayValue(to: view.titleLabel.bearerRelays.text)
     }
 
     func set(url: URL) {
@@ -122,7 +123,7 @@ class SearchScreenVM: ViewMediator<SearchScreen> {
     @Observable var searchPhrase: String?
     
     override func bonding(with view: EventSearchScreen) {
-        $searchPhrase.bonding(with: .relay(of: view.searchBar, \.text))
+        $searchPhrase.bonding(with: view.searchBar.bondableRelays.text)
             .whenDidSet(invoke: self, method: EventSearchScreenVM.search(for:))
     }
 
@@ -161,8 +162,8 @@ class TitledImageVM: ViewMediator<TitledImage> {
     @Observable var title: String?
     
     override func bonding(with view: TitledImage) {
-        $image.bonding(with: .relay(of: view.imageView, \.image))
-        $title.bonding(with: .relay(of: view.titleLabel, \.text))
+        $image.relayValue(to: view.imageView.bearerRelays.image)
+        $title.relayValue(to: view.titleLabel.bearerRelays.text)
     }
 
     ...
@@ -249,7 +250,7 @@ class KeywordCellVM: TableCellMediator<KeywordCell> {
     @Observable var keyword: String?
 
     override func bonding(with view: KeywordCell) {
-        $keyword.bonding(with: .relay(of: view.keywordLabel, \.text))
+        $keyword.relayValue(to: view.keywordLabel.bearerRelays.text)
             .whenDidSet { [weak self] changes in
                 self?.distinctIdentifier = changes.new ?? UUID().uuidString
             }
@@ -277,7 +278,7 @@ In the above example, the `tableView` will reload the data with `KeywordCell` an
 class ImageCellVM: CollectionCellMediator<ImageCell> {
     @Observable var image: UIImage?
     override func bonding(with view: ImageCell) {
-        $image.bonding(with: .relay(of: view.imageView, \.text))
+        $image.relayValue(to: view.imageView.bearerRelay.image)
     }
 }
 ```
