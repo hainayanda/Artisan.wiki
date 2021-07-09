@@ -1,5 +1,5 @@
 # Artisan Extra Features
-Artisan have many extra features which are:
+Artisan has many extra features which are:
 * **[UITableView and UICollectionView default Data Source](https://github.com/nayanda1/Artisan-Extra-Features/wiki#uitableview-and-uicollectionview-default-Data-Source)**
 > * **[UITableView Mediator](https://github.com/nayanda1/Artisan-Extra-Features/wiki#uitableview-mediator)**
 > * **[UICollectionView Mediator](https://github.com/nayanda1/Artisan-Extra-Features/wiki#uicollectionview-mediator)**
@@ -21,7 +21,7 @@ Artisan have many extra features which are:
 
 UITableView.Mediator have some properties and method that you could use:
 
-* **var sections: [UITableView.Section]**
+* **var sections: [TableSection]**
 * **var animationSet: UITableView.AnimationSet**
 * **var reloadStrategy: CellReloadStrategy**
 * **func whenDidReloadCells(then: ((Bool) -> Void)?)**
@@ -42,8 +42,8 @@ open class Section: Distinctable, Equatable {
 
 It contains an array of `TableCellMediator` which will be used as a cell view model and cell generator in that section. The distinctIdentifier will be used every time tableView is reload to check is the section is new, removed, or just need reload. `index` will be used as `func sectionIndexTitles(for tableView: UITableView) -> [String]?` DataSource implementation. You could leave the index nil if you don't want to show the index at the table.
 There are 2 types of Section:
-* `UITableView.Section` which have nothing other than section distinctIdentifier and its content.
-* `UITableView.TitledSection` which is titled section
+* `TableSection` which have nothing other than section distinctIdentifier and its content.
+* `TableTitledSection` which is titled section
 
 `UITableView.AnimationSet` is the animation of the table when reload:
 
@@ -78,9 +78,9 @@ The mediator will use a cell's distinctIdentifier to check whether the cell is n
 Example:
 
 ```swift
-let sections: [UITableView.Section] = []
-sections.append(UITableView.Section(distinctIdentifier: "first-section", cells: someCells))
-sections.append(UITableView.TitledSection(title: "second" ,distinctIdentifier: "second-section", cells: someOtherCells))
+let sections: [TableSection] = []
+sections.append(TableSection(identifier: "first-section", cells: someCells))
+sections.append(TableTitledSection(title: "second" ,identifier: "second-section", cells: someOtherCells))
 tableView.mediator.whenDidReloadCells(then { _ in
     print("table reloaded")
 })
@@ -92,7 +92,7 @@ tableView.mediator.sections = sections
 ### UICollectionView Mediator
 UICollectionView.Mediator have some properties and method that you could use:
 
-* **var sections: [UICollectionView.Section]**
+* **var sections: [CollectionSection]**
 * **var reloadStrategy: CellReloadStrategy**
 * **func whenDidReloadCells(then: ((Bool) -> Void)?)**
 
@@ -111,8 +111,8 @@ open class Section: Distinctable, Equatable {
 
 It contains an array of `CollectionCellMediator` which will be used as cell view model and cell generator in that section. The distinctIdentifier will be used every time collectionView is reloading to check if the section is new, removed, or just needs to reload.
 There are 2 types of Sections:
-* `UICollectionView.Section` which have nothing other than section distinctIdentifier and its content.
-* `UICollectionView.SupplementedSection` which section with optional header and footer which both is `CollectionCellMediator`
+* `CollectionViewSection` which has nothing other than section distinctIdentifier and its content.
+* `CollectionSupplementedSection` which section with optional header and footer which both is `CollectionCellMediator`
 
 `CellReloadStrategy` is the same as the one in the `UITableView.Mediator`. The default value is `reloadArrangementDifference`
 
@@ -121,9 +121,9 @@ There are 2 types of Sections:
 Example:
 
 ```swift
-let sections: [UICollectionView.Section] = []
-sections.append(UICollectionView.Section(distinctIdentifier: "first-section", cells: someCells))
-sections.append(UICollectionView.SupplementedSection(header: someHeader ,distinctIdentifier: "second-section", cells: someOtherCells))
+let sections: [CollectionSection] = []
+sections.append(CollectionSection(identifier: "first-section", cells: someCells))
+sections.append(CollectionSupplementedSection(header: someHeader ,identifier: "second-section", cells: someOtherCells))
 collectionView.mediator.whenDidReloadCells(then { _ in
     print("table reloaded")
 })
@@ -134,8 +134,8 @@ collectionView.mediator.sections = sections
 
 ### UICollectionView and UITableView Mediator Shortcuts
 
-UITableView and UICollectionView have some shortcut to access mediator properties and method. For table:
-* `var sections: [UITableView.Section]` shortcuts of `mediator.sections`
+UITableView and UICollectionView have some shortcuts to access mediator properties and methods. For table:
+* `var sections: [TableSection]` shortcuts of `mediator.sections`
 * `var cells: [TableCellMediator]` shortcuts of `mediator.sections.first.cells` for single section table. It will automatically create section on set.
 * `var animationSet: UITableView..AnimationSet` shortcuts of `mediator.animationSet`
 * `var reloadStrategy: CellReloadStrategy` shortcuts of `mediator.reloadStrategy`
@@ -151,7 +151,7 @@ so instead of doing this for one sectioned table:
 
 ```swift
 let sections: [UITableView.Section] = [
-    UITableView.Section(distinctIdentifier: "first-section", cells: someCells)
+    TableSection(identifier: "first-section", cells: someCells)
 ]
 tableView.mediator.sections = sections
 ```
@@ -166,66 +166,45 @@ tableView.cells = someCells
 
 ## Table and Collection Cells Builder
 
-Sometimes you have different types of cells inside your multi-sectioned table or collection. It will be a pain if you use append and compactMap for every different type of cell. In those cases, there is a Cell builder to simplified cell creation. There are two Cell builders available:
-
-* **TableCellBuilder** to build sectioned cells for `UITableView`
-* **CollectionCellBuilder** to build sectioned cells for `UICollectionView`
-
-both have same builder method: 
-* `func next<Mediator, Item>(mediator mediatorType: Mediator.Type, fromItems items: [Item], _ builder: (inout Mediator, Item) -> Void) -> Builder`
-* `func next<Mediator, Item>(mediator mediatorType: Mediator.Type, fromItem item: Item, _ builder: (inout Mediator, Item) -> Void) -> Builder`
-* `func next<Mediator>(mediator mediatorType: Mediator.Type, count: Int, _ builder: (inout Mediator, Int) -> Void) -> Builder`
-
-can be used when you want to create `Cell` from the `Mediator` generic param.
-
-if you don't have mediator for the cell:
-* `func next<Cell, Item>(cell cellType: Cell.Type, fromItems items: [Item], _ builder: (inout Cell, Item) -> Void) -> Builder`
-* `func next<Cell, Item>(cell cellType: Cell.Type, fromItem item: Item, _ builder: (inout Cell, Item) -> Void) -> Builder`
-* `func next<Cell>(cell cellType: Cell.Type, count: Int, _ builder: (inout Cell, Int) -> Void) -> Builder`
-
-can be used when you want to create `Cell` from its `Type`
-
-if you want to put space:
-* `func nextEmptyCell(with preferedHeight: CGFloat, _ builder: ((UITableViewCell) -> Void)?) -> Builder`
-
-can be used to add empty transparent cells in UITableView
-
-* `func nextEmptyCell(with preferedSize: CGSize, _ builder: ((UICollectionViewCell) -> Void)?) -> Builder`
-
-can be used to add empty transparent cells in UICollectionView
-
-for creating section:
-* `func nextSection(_ section: Section = .init()) -> Builder`
-* `func nextSection(_ sectionId: String) -> Builder`
-
-after those methods are called, any cells added will be added to that section.
-
-after the creation is complete, you could call `build()`:
-* `func build() -> [Section]`
-
+Sometimes you have different types of cells inside your multi-sectioned table or collection. It will be a pain if you use append and compactMap for every different type of cell. In those cases you can use Declarative approach to reload the cell:
 Example:
 
 ```swift
+var suggestion1 = getSuggestion1Model()
+var suggestion2 = getSuggestion1Model()
 var searchHistory = getSearchHistoryModels()
 var similarKeywords = getSimilarKeywordModels()
 var promotedResults = getPromotedResultModels()
 var searchResults = getSearchResultModels()
-tableView.sections = TableCellBuilder(section: UITableView.TitledSection(title: "Keyword", identifier: "history"))
-    .next(mediator: SimilarKeywordCellVM.self, fromItems: similarKeywords) { mediator, history in
-        mediator.keyword = history
+
+tableView.reloadWith {
+    ItemToTableCell(items: [suggestion1, suggestion2], to: SuggestionCell.self) { cell, suggestion in
+        cell.apply(suggestion: suggestion)
     }
-    .next(mediator: KeywordCellVM.self, fromItems: searchHistory) { mediator, history in
-        mediator.keyword = history
-    }.nextSection(UITableView.TitledSection(title: "Search Results", identifier: "results"))
-    .next(mediator: PromotedResultCellVM.self, fromItems: promotedResults) { mediator, item in
-        mediator.item = item
+    TableTitledSection(title: "Keyword", identifier: "history") {
+        ItemToTableMediator(items: similarKeywords, to: SimilarKeywordCellVM.self) { mediator, history in
+            mediator.keyword = history
+        }
+        ItemToTableMediator(items: searchHistory, to: KeywordCellVM.self) { mediator, history in
+            mediator.keyword = history
+        }
     }
-    .next(mediator: ResultCellVM.self, fromItems: searchResults) { mediator, item in
-        mediator.item = item
-    }.build()
+    TableTitledSection(title: "Search Results", identifier: "results") {
+        ItemToTableMediator(items: promotedResults, to: PromotedResultCellVM.self) { mediator, item in
+            mediator.item = item
+        }
+        ItemToTableMediator(items: searchResults, to: ResultCellVM.self) { mediator, item in
+            mediator.item = item
+        }
+    }
+}
 ```
 
-at above example, tableView will have 2 section which are _Keyword_ section with `SimilarKeywordCellVM` and `KeywordCellVM`, and _Search Results_ section with `PromotedResultCellVM` and `ResultCellVM`. It could be represented by pseudo hierarchial section below:
+at above example, tableView will have 3 section which are the first one is _anonymous_ section with 2 `SuggestionCell`, _Keyword_ section with `SimilarKeywordCellVM` and `KeywordCellVM`, and _Search Results_ section with `PromotedResultCellVM` and `ResultCellVM`. It could be represented by pseudo hierarchial section below:
+
+* **anonymouse** section
+> * **SuggestionCell**
+> * **SuggestionCell**
 * **Keyword** section
 > * **SimilarKeywordCellVM** cell
 > * **...**
@@ -245,6 +224,16 @@ at above example, tableView will have 2 section which are _Keyword_ section with
 > * **...**
 > * **ResultCellVM** cell
 
+there are 5 types of Compatible for declarative approach:
+
+* `Any Cell Mediator` can be passed
+* `Any Section` can be passed
+* `Any Cell` can be passed, but it will just use the Cell type and dequeue the cell not applied anything
+* `ItemToTableCell` or `ItemToCollectionCell` which will dequeue the cell type and run its closure to apply the cell
+* `ItemToTableMediator` or `ItemToCollectionMediator` which will use the mediator to dequeue the cell to apply its cell
+
+If you pass the cell with no Section, it will group the cell in one section until there is an explicit section passed.
+
 ***
 
 ## UIControl Event Closure
@@ -262,7 +251,7 @@ someControl.whenDidTriggered(by: .touchUpInside, do: { triggeringView in
 someControl.whenDidTriggered(by: .touchUpInside, invoke: self, method: MySelf.method)
 ```
 
-The closure is wrapped using `UIControlClosure` object. This object then will be set as an associated object to the `UIControl` with keys related to the event. Since its association is related to a unique key, the closure will be replaced if new closure for the same event is assigned. So, if multiple observers is required for that event, it’s not a recommended solution. Example:
+The closure is wrapped using the `UIControlClosure` object. This object then will be set as an associated object to the `UIControl` with keys related to the event. Since its association is related to a unique key, the closure will be replaced if new closure for the same event is assigned. So, if multiple observers are required for that event, it’s not a recommended solution. Example:
 
 ```swift
 someControl.whenDidTriggered(by: .touchUpInside, do: { triggeringView in
