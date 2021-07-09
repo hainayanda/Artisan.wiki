@@ -41,8 +41,8 @@ class TitledImageVM: ViewMediator<TitledImage> {
     @Observable var title: String?
     
     override func bonding(with view: TitledImage) {
-        $image.bonding(with: .relay(of: view.imageView, \.image))
-        $title.bonding(with: .relay(view.titleLabel, \.text))
+        $image.relayValue(to: view.imageView.bearerRelays.image)
+        $title.relayValue(to: view.titleLabel.bearerRelays.text)
     }
 }
 ```
