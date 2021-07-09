@@ -43,8 +43,8 @@ NSLayoutConstraint.activate([
 We could do this:
 
 ```swift
-planContent { plan in
-    plan.fit(myView)
+planContent { 
+    myView.plan
         .top(.equal, to: .parent)
         .left(.equal, to: .parent)
         .bottom(.equal, to: .parent)
@@ -55,8 +55,8 @@ planContent { plan in
 or even shorter:
 
 ```swift
-planContent { plan in
-    plan.fit(myView)
+planContent {
+    myView.plan
         .edges(.equal, to: .parent)
 }
 ```
@@ -90,7 +90,7 @@ class MyViewController: UIViewController {
     @Observable var searchPhrase: String?
     
     func bindSearchPhrase() {
-        $searchPhrase.bonding(with: .relay(of: searchBar, \.text))
+        $searchPhrase.bonding(with: searchBar.bondableRelays.text)
     }
 
     ...
@@ -108,8 +108,8 @@ class MyViewController: UIViewController {
     @Observable var searchPhrase: String?
     
     func bindSearchPhrase() {
-        $searchPhrase.bonding(with: .relay(of: searchBar, \.text))
-            .whenDidSet(invoke: self, method: MyViewController.search(for:))
+        $searchPhrase.bonding(with: searchBar.bondableRelays.text)
+            .whenDidSet(invoke: self, method: MyViewController.searchPhraseDidChange(for:))
     }
     
     func searchPhraseDidChange(_ changes: Changes<String?>) {
