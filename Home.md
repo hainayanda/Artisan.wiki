@@ -1,3 +1,5 @@
+# This wiki is deprecated. Will update it soon
+
 # Welcome to the Artisan wiki!
 
 This wiki is divided into 5 part:
